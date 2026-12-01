@@ -22,6 +22,7 @@ const NO_REDIRECT = [
   "/school-admin",
   "/assets/",
   "/google",
+  "/whatsapp/",
   "/favicon",
   "/app-ads.txt",
   "/robots.txt",

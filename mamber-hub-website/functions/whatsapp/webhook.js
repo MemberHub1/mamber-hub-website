@@ -14,10 +14,16 @@
 // at most once every 24 hours to each customer. Numbers always get their details.
 //
 // Webhook URL to enter in Meta: https://mamberdigitalsolutions.com/whatsapp/webhook
+//
+// AI agent: with the Workers AI binding AI (the same one the website chat uses), any
+// question that is not a menu number or a greeting is answered by the AI agent
+// (src/chatAgent.js). With MENU_KV bound, the last few messages are kept for 24 hours,
+// so the agent remembers the conversation. Without AI, everything gets the menu as before.
 
 import {
   WHATSAPP_URL, WEBSITE_URL, SOCIAL_LINKS, PLANS, QZ_PLANS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, APK_URL,
 } from "../../src/links.js";
+import { askAgent } from "../../src/chatAgent.js";
 
 const WA_NUMBER = "0318-7630194";
 const GLOW_BEAUTY_URL = "https://glowbeautypk.com/"; // TODO: confirm the live address before pushing
@@ -147,16 +153,23 @@ async function sendText(env, to, body) {
   return res.ok;
 }
 
-async function handleMessage(env, msg) {
-  const to = msg.from;
-  if (!to) return;
-  const text = msg.type === "text" ? (msg.text?.body || "").trim().toLowerCase() : "";
+const GREETING = /^(hi+|hello+|hey+|helo|salam|slam|assalam\S*|asalam\S*|aoa|start|menu|السلام\S*|سلام)\b/i;
+const HISTORY_TURNS = 8;
 
-  // A number from the menu always gets that app's details.
-  const pick = text.match(/^(\d)$/);
-  if (pick && APPS[pick[1]]) return sendText(env, to, detailText(APPS[pick[1]]));
+async function loadHistory(env, to) {
+  if (!env.MENU_KV) return [];
+  try { return JSON.parse((await env.MENU_KV.get(`chat:${to}`)) || "[]"); } catch { return []; }
+}
 
-  // Anything else (hi, hello, voice note, unknown number) gets the menu.
+async function saveHistory(env, to, history) {
+  if (!env.MENU_KV) return;
+  await env.MENU_KV.put(`chat:${to}`, JSON.stringify(history.slice(-HISTORY_TURNS)), { expirationTtl: 86400 });
+}
+
+// WhatsApp bold is *text*, not **text**.
+const toWhatsApp = (t) => t.replace(/\*\*(.+?)\*\*/g, "*$1*").replace(/^#+\s*/gm, "");
+
+async function sendMenu(env, to, text) {
   // With MENU_KV bound, the menu goes out once per 24 hours per customer, unless they type "menu".
   if (env.MENU_KV && text !== "menu") {
     const key = `menu:${to}`;
@@ -164,6 +177,30 @@ async function handleMessage(env, msg) {
     await env.MENU_KV.put(key, "1", { expirationTtl: 86400 });
   }
   return sendText(env, to, menuText());
+}
+
+async function handleMessage(env, msg) {
+  const to = msg.from;
+  if (!to) return;
+  const original = msg.type === "text" ? (msg.text?.body || "").trim() : "";
+  const text = original.toLowerCase();
+
+  // A number from the menu always gets that app's details.
+  const pick = text.match(/^(\d)$/);
+  if (pick && APPS[pick[1]]) return sendText(env, to, detailText(APPS[pick[1]]));
+
+  // Greetings, "menu", voice notes, pictures and unknown numbers get the menu.
+  const isGreeting = original.length <= 30 && GREETING.test(text);
+  if (!original || /^\d+$/.test(text) || isGreeting || !env.AI) return sendMenu(env, to, text);
+
+  // Any other question: the AI agent answers, remembering the last few messages.
+  const history = await loadHistory(env, to);
+  history.push({ role: "user", content: original });
+  const reply = await askAgent(env, history, "whatsapp");
+  if (!reply) return sendMenu(env, to, "menu");
+  history.push({ role: "assistant", content: reply });
+  await saveHistory(env, to, history);
+  return sendText(env, to, `${toWhatsApp(reply)}\n\n_Menu ke liye "menu" likhein._`);
 }
 
 // Meta checks the webhook address with a GET request once, when it is saved.

@@ -36,7 +36,7 @@ export const MIN_ANDROID = "Android 8.0+";
 // Google Play: paste the Play Store link here once the app is published.
 // While it is empty the site offers the APK download; when it is filled in,
 // every Download button opens Google Play instead.
-export const PLAY_STORE_URL = "";
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.mamberhub.app";
 export const DOWNLOAD_URL = PLAY_STORE_URL || APK_URL;
 export const DOWNLOAD_LABEL = PLAY_STORE_URL ? "Get it on Google Play" : "Download APK";
 

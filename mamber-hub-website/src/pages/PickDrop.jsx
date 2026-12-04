@@ -29,6 +29,16 @@ const features = [
   { icon: HardDrive, title: "Backup & restore", text: "Save all data to one file on Google Drive or WhatsApp, and restore it on any phone." },
 ];
 
+// Screens of the app (public/assets/pick-drop/), shown with sample data.
+const screens = [
+  { src: "/assets/pick-drop/pd-dashboard.jpg", label: "Dashboard" },
+  { src: "/assets/pick-drop/pd-trip.jpg", label: "Live trip and parent message" },
+  { src: "/assets/pick-drop/pd-passengers.jpg", label: "Passengers and fees" },
+  { src: "/assets/pick-drop/pd-finance.jpg", label: "Fees, fuel and reminders" },
+  { src: "/assets/pick-drop/pd-reports.jpg", label: "Profit and vehicle report" },
+  { src: "/assets/pick-drop/pd-subscription.jpg", label: "Plan and activation" },
+];
+
 const steps = [
   { num: "1", title: "Install", text: `Download the APK and use every feature free for ${PD_TRIAL_DAYS} days.` },
   { num: "2", title: "Set up", text: "Create your account with your name, mobile number and a password. No email needed." },
@@ -79,6 +89,7 @@ export default function PickDrop() {
         name="Pick & Drop"
         nameEm="Manager"
         links={[
+          { href: "#screens", label: "App Screens" },
           { href: "#features", label: "Features" },
           { href: "#how", label: "How it Works" },
           { href: "#companies", label: "Companies" },
@@ -136,6 +147,20 @@ export default function PickDrop() {
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="screens" className="section centered">
+          <p className="eyebrow center">APP SCREENS</p>
+          <h2>A closer look at <span>the app</span></h2>
+          <p className="section-sub">See every main screen before you install. Shown with sample data.</p>
+          <div className="bp-shots">
+            {screens.map(({ src, label }) => (
+              <figure key={label}>
+                <img src={src} alt={`${PD_NAME} app: ${label}`} width="390" height="905" loading="lazy" />
+                <figcaption>{label}</figcaption>
+              </figure>
             ))}
           </div>
         </section>

@@ -9,7 +9,7 @@ import {
   SCHOOL_WEB_URL, SCHOOL_WIN_URL, SCHOOL_WIN_READY, SUPPORT_PHONE, WHATSAPP_URL,
   DOWNLOAD_URL, DOWNLOAD_LABEL, QZ_LOGO, QZ_VERSION,
   WA_MAMBER_HUB, WA_SCHOOL, WA_QISSABAAZ, WA_BURGER_POINT, BP_NAME, BP_LOGO,
-  WA_PICK_DROP, PD_NAME, PD_LOGO, PD_APK_URL, PD_VERSION
+  WA_PICK_DROP, PD_NAME, PD_LOGO, PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD
 } from "../links";
 import { QzGetButton } from "./Qissabaaz";
 import SiteFooter from "./SiteFooter";
@@ -78,10 +78,10 @@ const apps = [
     name: PD_NAME,
     logo: PD_LOGO,
     tagline: "Run your pick & drop van service",
-    text: "Passengers, daily trips, fuel, expenses and monthly fees in one Android app. Send fee reminders on WhatsApp. Works offline and keeps your data on your phone.",
+    text: `Passengers, daily trips, fuel, expenses and monthly fees in one Android app, with WhatsApp fee reminders and parent updates. ${PD_TRIAL_DAYS} days free, then ${PD_PRICE} for ${PD_PERIOD}.`,
     platforms: [{ icon: Smartphone, label: "Android" }],
     version: `Version ${PD_VERSION}`,
-    highlights: ["Passengers & monthly fees", "Trips with pickup checklist", "Fuel, expenses & profit reports", "WhatsApp fee reminders"],
+    highlights: ["Passengers & monthly fees", "Trips with pickup checklist", "Fuel, expenses & profit reports", "WhatsApp reminders & parent updates"],
     page: "/pick-drop-manager",
     whatsapp: WA_PICK_DROP,
     actions: [{ label: "Download APK", href: PD_APK_URL, icon: Download, primary: true }],

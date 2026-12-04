@@ -1,13 +1,13 @@
 import React from "react";
 import {
-  ArrowRight, BarChart3, Bell, Car, ChevronDown, Download, Fuel, HardDrive, MessageCircle,
-  Route, ShieldCheck, Users, Wallet, WifiOff, Wrench,
+  ArrowRight, BarChart3, Bell, Building2, Car, ChevronDown, Download, Fuel, HardDrive, MessageCircle,
+  Route, ShieldCheck, Smartphone, Users, Wallet, WifiOff, Wrench,
 } from "lucide-react";
 import AppHeader from "./AppHeader";
 import SiteFooter, { SOCIAL_ICONS, SOCIAL_COLORS } from "./SiteFooter";
 import {
-  PD_APK_SIZE, PD_APK_URL, PD_LOGO, PD_NAME, PD_VERSION, MIN_ANDROID, SOCIAL_LINKS,
-  SUPPORT_EMAIL, SUPPORT_PHONE, WA_PICK_DROP,
+  PD_APK_SIZE, PD_APK_URL, PD_LOGO, PD_NAME, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
+  MIN_ANDROID, SCHOOL_PAY_NUMBER, SOCIAL_LINKS, SUPPORT_EMAIL, SUPPORT_PHONE, WA_PICK_DROP, WA_PICK_DROP_COMPANY,
 } from "../links";
 
 const fourPoints = [
@@ -25,18 +25,19 @@ const features = [
   { icon: Wrench, title: "Expenses & maintenance", text: "Oil changes, tyres, repairs, token tax and more, with service reminders by odometer." },
   { icon: Car, title: "Vehicle profile", text: "Registration, seats, fuel type, odometer and average. The odometer updates after every trip." },
   { icon: BarChart3, title: "Reports", text: "Profit and loss, cash flow and running cost per km. Share a report on WhatsApp." },
+  { icon: Smartphone, title: "Parent updates on WhatsApp", text: "After a pickup or drop, one tap sends the parent a WhatsApp message: picked up at 7:15, dropped at school." },
   { icon: HardDrive, title: "Backup & restore", text: "Save all data to one file on Google Drive or WhatsApp, and restore it on any phone." },
 ];
 
 const steps = [
-  { num: "1", title: "Install", text: "Download the APK on your Android phone and install it." },
+  { num: "1", title: "Install", text: `Download the APK and use every feature free for ${PD_TRIAL_DAYS} days.` },
   { num: "2", title: "Set up", text: "Create your account with your name, mobile number and a password. No email needed." },
   { num: "3", title: "Add details", text: "Add your vehicle and your passengers with their monthly fee." },
-  { num: "4", title: "Drive", text: "Start a trip each morning and evening, record fees, and check your profit." },
+  { num: "4", title: "Activate", text: `Keep using it with a ${PD_PERIOD} plan for ${PD_PRICE}. Pay, send your Device ID on WhatsApp, enter the code.` },
 ];
 
 const installSteps = [
-  { title: "Download", text: "Tap \"Download for Android\" on your phone. The APK file is saved in Downloads." },
+  { title: "Download", text: `Tap "Download for Android" on your phone. The first ${PD_TRIAL_DAYS} days are free.` },
   { title: "Install", text: "Open the file. If Android asks, allow installing apps from your browser, then tap Install." },
   { title: "Keep a backup", text: "In the app, open Settings → Back up data once a week and keep the file on Google Drive or WhatsApp." },
 ];
@@ -44,8 +45,14 @@ const installSteps = [
 const faqs = [
   [`Does ${PD_NAME} need internet?`,
     "No. Everything is saved on your phone, so the app works anywhere. Internet is only used when you share a backup or send a WhatsApp message."],
-  ["Is it free?",
-    "Yes, the app is free to download and use."],
+  ["How much does it cost?",
+    `Every feature is free for the first ${PD_TRIAL_DAYS} days. After that the plan is ${PD_PRICE} for ${PD_PERIOD}, for one phone.`],
+  ["How do I pay and activate?",
+    `Send ${PD_PRICE} by Easypaisa or JazzCash to ${SCHOOL_PAY_NUMBER}. Then send the payment screenshot and the Device ID shown in the app to us on WhatsApp at 0318-7630194. We send you a code; enter it in the app (Settings → Subscription).`],
+  ["What happens when my plan ends?",
+    "The app asks for a new code. Your data stays safe on the phone and everything comes back as soon as you renew."],
+  ["I have 10 or more vans. Is there a company version?",
+    "Yes. For transport companies we set up a company version where the owner sees every van, driver and fee in one place. Message us on WhatsApp for details and a price."],
   ["Where is my data kept?",
     "Only on your phone. It is not sent to any server. Make a backup file from Settings and keep it on Google Drive or WhatsApp so you never lose it."],
   ["I am changing my phone. What do I do?",
@@ -74,6 +81,7 @@ export default function PickDrop() {
         links={[
           { href: "#features", label: "Features" },
           { href: "#how", label: "How it Works" },
+          { href: "#companies", label: "Companies" },
           { href: "#faq", label: "FAQ" },
         ]}
         cta={{ href: "#download", label: "Download" }}
@@ -95,7 +103,8 @@ export default function PickDrop() {
               <a className="btn outline" href="#features">See features <ArrowRight size={18} /></a>
             </div>
             <div className="mh-meta" style={{ marginTop: 14 }}>
-              <span>Free</span>
+              <span>{PD_TRIAL_DAYS} days free</span>
+              <span>Then {PD_PRICE} / {PD_PERIOD}</span>
               <span>Version {PD_VERSION}</span>
               <span>{MIN_ANDROID}</span>
               <span>APK, {PD_APK_SIZE}</span>
@@ -164,7 +173,7 @@ export default function PickDrop() {
         <section id="download" className="section light">
           <p className="eyebrow center">GET THE APP</p>
           <h2>Download <span>{PD_NAME}</span></h2>
-          <p className="section-sub">Free Android app. Version {PD_VERSION}, {MIN_ANDROID}.</p>
+          <p className="section-sub">{PD_TRIAL_DAYS} days free, then {PD_PRICE} for {PD_PERIOD}. Version {PD_VERSION}, {MIN_ANDROID}.</p>
           <div className="actions" style={{ justifyContent: "center" }}>
             <a className="btn primary" href={PD_APK_URL} download><Download size={19} /> Download for Android</a>
             <a className="btn outline" href={WA_PICK_DROP} target="_blank" rel="noreferrer">
@@ -182,6 +191,20 @@ export default function PickDrop() {
                 <p>{text}</p>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section id="companies" className="section centered">
+          <p className="eyebrow center">FOR TRANSPORT COMPANIES</p>
+          <h2>10 or more <span>vans?</span></h2>
+          <p className="section-sub">
+            Run a pick &amp; drop or school transport company? We set up a company version where the owner sees
+            every van, driver, trip and fee in one place, with per-van reports. Message us on WhatsApp for a demo and price.
+          </p>
+          <div className="actions" style={{ justifyContent: "center" }}>
+            <a className="btn primary" href={WA_PICK_DROP_COMPANY} target="_blank" rel="noreferrer">
+              <Building2 size={19} /> Company enquiry on WhatsApp
+            </a>
           </div>
         </section>
 

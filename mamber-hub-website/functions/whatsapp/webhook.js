@@ -22,7 +22,7 @@
 
 import {
   WHATSAPP_URL, WEBSITE_URL, SOCIAL_LINKS, PLANS, QZ_PLANS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, APK_URL,
-  PD_APK_URL, PD_VERSION,
+  PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
 } from "../../src/links.js";
 import { askAgent } from "../../src/chatAgent.js";
 
@@ -101,8 +101,10 @@ const APPS = {
     title: "Pick & Drop Manager (van app)",
     lines: [
       "Pick & drop aur school van walon ke liye Android app: passengers, trips, fuel, kharche aur monthly fees.",
-      "WhatsApp par fee reminder ek tap mein. Internet ke baghair chalti hai, data aap ke phone mein rehta hai.",
-      `Free app, version ${PD_VERSION}.`,
+      "WhatsApp par fee reminder aur walidain ko pickup/drop ka message ek tap mein. Internet ke baghair chalti hai, data aap ke phone mein rehta hai.",
+      `${PD_TRIAL_DAYS} din free, phir ${PD_PRICE} / ${PD_PERIOD} (aik phone).`,
+      "Activation: Easypaisa/JazzCash par payment karein, phir screenshot aur app ki Device ID WhatsApp par bhejein, hum code bhej denge.",
+      "10 ya zyada gaariyon wali company? Company version ke liye WhatsApp karein.",
     ],
     links: withCompanyLinks(
       ["Download (Android APK)", `${WEBSITE_URL.replace(/\/$/, "")}${PD_APK_URL}`],

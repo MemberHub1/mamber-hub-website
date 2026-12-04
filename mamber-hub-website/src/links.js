@@ -88,6 +88,7 @@ export const WA_SCHOOL = waLink("Assalam o Alaikum, mujhe School Management Syst
 export const WA_QISSABAAZ = waLink("Assalam o Alaikum, mujhe Qissabaaz app ke bare mein maloomat chahiye.");
 export const WA_BURGER_POINT = waLink("Assalam o Alaikum, mujhe Burger Point (Food POS) ke demo aur price ke bare mein maloomat chahiye.");
 export const WA_PICK_DROP = waLink("Assalam o Alaikum, mujhe Pick & Drop Manager app ke bare mein maloomat chahiye.");
+export const WA_PICK_DROP_COMPANY = waLink("Assalam o Alaikum, hamari transport company ke paas kai gaariyan hain. Pick & Drop Manager company version ke bare mein maloomat chahiye.");
 
 // Burger Point: offline food POS for pizza and burger shops. Demo on WhatsApp for now.
 export const BP_NAME = "Burger Point";
@@ -102,7 +103,10 @@ export const BP_COMPUTER_URL = "/downloads/BurgerPoint-Computer.zip";
 export const PD_NAME = "Pick & Drop Manager";
 export const PD_LOGO = "/assets/pick-drop/logo.svg"; // same artwork as the app's launcher icon
 export const PD_APK_URL = "/downloads/PickDropManager.apk";
-export const PD_VERSION = "2.0.0";
+export const PD_VERSION = "2.1.0";
+export const PD_TRIAL_DAYS = 15;
+export const PD_PRICE = "Rs 4,000";
+export const PD_PERIOD = "6 months";
 export const PD_APK_SIZE = "13 MB";
 
 export const WEBSITE_URL = "https://mamberdigitalsolutions.com/";

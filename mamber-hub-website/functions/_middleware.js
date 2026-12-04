@@ -88,7 +88,7 @@ const PAGES = {
   "/pick-drop-manager": {
     title: "Pick & Drop Manager App for Van Owners | Mamber Digital Solutions",
     description:
-      "Pick & Drop Manager: free offline Android app for pick and drop and school van owners. Passengers, trips, fuel, expenses and monthly fees, with WhatsApp fee reminders.",
+      "Pick & Drop Manager: offline Android app for pick and drop and school van owners. Passengers, trips, fuel, expenses and fees, WhatsApp reminders. 15 days free, then Rs 4,000 for 6 months.",
   },
   "/privacy-policy": {
     title: "Privacy Policy | Mamber Digital Solutions",

@@ -6,7 +6,7 @@
 import {
   COMPANY_NAME, WEBSITE_URL, WHATSAPP_URL, SUPPORT_EMAIL, SOCIAL_LINKS,
   PLANS, QZ_PLANS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, SCHOOL_PAY_NUMBER,
-  APK_URL, PLAY_STORE_URL, QZ_PLAY_URL, SCHOOL_WIN_URL, PD_APK_URL, PD_VERSION,
+  APK_URL, PLAY_STORE_URL, QZ_PLAY_URL, SCHOOL_WIN_URL, PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
 } from "./links.js";
 
 export const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -38,7 +38,9 @@ APPS
    Demo and price on WhatsApp. Page: ${WEBSITE_URL}burger-point
 4. Qissabaaz (short drama app, Android): first episodes of every drama are free.
    Plans: ${plansText(QZ_PLANS)}. ${QZ_PLAY_URL ? `Download: ${QZ_PLAY_URL}.` : "Coming soon on Google Play."} Page: ${WEBSITE_URL}qissabaaz
-5. Pick & Drop Manager (free Android app for pick & drop and school van owners): passengers, daily trips with pickup/drop checklist, fuel, expenses, maintenance and monthly fees, profit reports, and WhatsApp fee reminders. Works offline; all data stays on the user's phone (backup/restore to a file). Version ${PD_VERSION}, Android 8.0+.
+5. Pick & Drop Manager (Android app for pick & drop and school van owners): passengers, daily trips with pickup/drop checklist, fuel, expenses, maintenance and monthly fees, profit reports, WhatsApp fee reminders and one-tap WhatsApp updates to parents on pickup/drop. Works offline; all data stays on the user's phone (backup/restore to a file). Version ${PD_VERSION}, Android 8.0+.
+   Price: ${PD_TRIAL_DAYS} days free trial, then ${PD_PRICE} for ${PD_PERIOD} per phone. To activate: pay by Easypaisa or JazzCash to ${SCHOOL_PAY_NUMBER}, then send the payment screenshot and the Device ID shown in the app on WhatsApp ${WA_NUMBER}; we send an activation code.
+   Transport companies with 10 or more vans: a company version (owner sees all vans, drivers and fees) is available on request; ask them to contact us on WhatsApp for a demo and price.
    Download: ${WEBSITE_URL.replace(/\/$/, "")}${PD_APK_URL}. Page: ${WEBSITE_URL}pick-drop-manager
 6. Glow Beauty (online store, https://glowbeautypk.com/): cosmetics, clothes, CUTOUT kids tracksuits, shoes and watches. Delivery Rs 300 across Pakistan. Cash on Delivery, JazzCash and Easypaisa.`;
 

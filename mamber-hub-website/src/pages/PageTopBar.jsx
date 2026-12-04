@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { SCHOOL_ICON, QZ_LOGO, COMPANY_LOGO_WHITE, COMPANY_NAME, BP_LOGO, BP_NAME } from "../links";
+import { SCHOOL_ICON, QZ_LOGO, COMPANY_LOGO_WHITE, COMPANY_NAME, BP_LOGO, BP_NAME, PD_LOGO, PD_NAME } from "../links";
 
-// Top bar for inner pages. variant: "company" (default), "mamber", "school", "qissabaaz" or "burger".
+// Top bar for inner pages. variant: "company" (default), "mamber", "school", "qissabaaz", "burger" or "pickdrop".
 function PageTopBar({ variant = "company" }) {
   if (variant === "qissabaaz") {
     return (
@@ -53,6 +53,20 @@ function PageTopBar({ variant = "company" }) {
           <img className="brand-logo" src={BP_LOGO} alt={`${BP_NAME} logo`} />
           <span>
             <strong>Burger <em>Point</em></strong>
+          </span>
+        </Link>
+        <Link to="/" className="back-home">← All Our Apps</Link>
+      </div>
+    );
+  }
+
+  if (variant === "pickdrop") {
+    return (
+      <div className="page-topbar">
+        <Link to="/pick-drop-manager" className="brand">
+          <img className="brand-logo" src={PD_LOGO} alt={`${PD_NAME} logo`} />
+          <span>
+            <strong>Pick &amp; Drop <em>Manager</em></strong>
           </span>
         </Link>
         <Link to="/" className="back-home">← All Our Apps</Link>

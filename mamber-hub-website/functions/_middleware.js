@@ -85,6 +85,11 @@ const PAGES = {
     description:
       "Burger Point is an offline food POS app for pizza and burger shops, by Qamar Sons in Lahore. Ask for a demo on WhatsApp.",
   },
+  "/pick-drop-manager": {
+    title: "Pick & Drop Manager App for Van Owners | Mamber Digital Solutions",
+    description:
+      "Pick & Drop Manager: free offline Android app for pick and drop and school van owners. Passengers, trips, fuel, expenses and monthly fees, with WhatsApp fee reminders.",
+  },
   "/privacy-policy": {
     title: "Privacy Policy | Mamber Digital Solutions",
     description: "Privacy policy of Mamber Digital Solutions, Lahore, for its apps and website.",

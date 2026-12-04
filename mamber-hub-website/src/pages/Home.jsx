@@ -8,7 +8,8 @@ import {
   APP_VERSION, COMPANY_NAME, COMPANY_LOGO_WHITE, SCHOOL_ICON, SCHOOL_VERSION,
   SCHOOL_WEB_URL, SCHOOL_WIN_URL, SCHOOL_WIN_READY, SUPPORT_PHONE, WHATSAPP_URL,
   DOWNLOAD_URL, DOWNLOAD_LABEL, QZ_LOGO, QZ_VERSION,
-  WA_MAMBER_HUB, WA_SCHOOL, WA_QISSABAAZ, WA_BURGER_POINT, BP_NAME, BP_LOGO
+  WA_MAMBER_HUB, WA_SCHOOL, WA_QISSABAAZ, WA_BURGER_POINT, BP_NAME, BP_LOGO,
+  WA_PICK_DROP, PD_NAME, PD_LOGO, PD_APK_URL, PD_VERSION
 } from "../links";
 import { QzGetButton } from "./Qissabaaz";
 import SiteFooter from "./SiteFooter";
@@ -72,6 +73,19 @@ const apps = [
     whatsapp: WA_BURGER_POINT,
     actions: [],
   },
+  {
+    id: "pick-drop",
+    name: PD_NAME,
+    logo: PD_LOGO,
+    tagline: "Run your pick & drop van service",
+    text: "Passengers, daily trips, fuel, expenses and monthly fees in one Android app. Send fee reminders on WhatsApp. Works offline and keeps your data on your phone.",
+    platforms: [{ icon: Smartphone, label: "Android" }],
+    version: `Version ${PD_VERSION}`,
+    highlights: ["Passengers & monthly fees", "Trips with pickup checklist", "Fuel, expenses & profit reports", "WhatsApp fee reminders"],
+    page: "/pick-drop-manager",
+    whatsapp: WA_PICK_DROP,
+    actions: [{ label: "Download APK", href: PD_APK_URL, icon: Download, primary: true }],
+  },
 ];
 
 const reasons = [
@@ -104,6 +118,7 @@ export default function Home() {
           <Link to="/school-management" onClick={close}>School Management</Link>
           <Link to="/qissabaaz" onClick={close}>Qissabaaz</Link>
           <Link to="/burger-point" onClick={close}>Burger Point</Link>
+          <Link to="/pick-drop-manager" onClick={close}>Pick &amp; Drop</Link>
           <a href="#contact" onClick={close}>Contact</a>
           <a className="nav-cta" href="#apps" onClick={close}>Get the Apps</a>
         </nav>

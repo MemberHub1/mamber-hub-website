@@ -107,7 +107,7 @@ export const PD_VERSION = "2.1.0";
 export const PD_TRIAL_DAYS = 15;
 export const PD_PRICE = "Rs 4,000";
 export const PD_PERIOD = "6 months";
-export const PD_APK_SIZE = "13 MB";
+export const PD_APK_SIZE = "13.6 MB";
 
 export const WEBSITE_URL = "https://mamberdigitalsolutions.com/";
 

@@ -1,0 +1,6 @@
+# Cloudflare Pages headers.
+# App files (APK, zip, exe) are downloads, not web pages: tell search engines not to index them,
+# so they don't show up in Search Console as "Crawled - currently not indexed".
+/downloads/*
+  X-Robots-Tag: noindex
+  Content-Disposition: attachment

@@ -147,6 +147,14 @@ export async function onRequest(context) {
   }
 
   const response = await next();
+
+  // App downloads (APK, zip) are files, not pages: keep them out of Google's index.
+  if (url.pathname.startsWith("/downloads/")) {
+    const headers = new Headers(response.headers);
+    headers.set("X-Robots-Tag", "noindex");
+    return new Response(response.body, { status: response.status, headers });
+  }
+
   if (excluded) return response;
 
   const contentType = response.headers.get("content-type") || "";

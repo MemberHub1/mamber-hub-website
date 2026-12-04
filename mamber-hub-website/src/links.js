@@ -1,4 +1,11 @@
 // Central place for all external links used on the website.
+//
+// NEW APP OR UPDATE CHECKLIST: whenever an app is added or updated, update it in ALL of these
+// so the website, the WhatsApp bot and the AI chat agent always know the same facts:
+//   1. this file (links, version, size)        2. src/pages/<App>.jsx and src/pages/Home.jsx (apps list)
+//   3. src/main.jsx (route)                     4. src/pageTitles.js + functions/_middleware.js (titles)
+//   5. public/sitemap.xml                       6. src/pages/SiteFooter.jsx (footer link)
+//   7. functions/whatsapp/webhook.js (WhatsApp menu)   8. src/chatAgent.js (AI agent facts + menu numbers)
 
 export const COMPANY_NAME = "Mamber Digital Solutions";
 // Company logo: the MDS / MEMBER DIGITAL SOLUTIONS logo, recoloured to the site palette (public/assets/brand/).
@@ -96,7 +103,7 @@ export const PD_NAME = "Pick & Drop Manager";
 export const PD_LOGO = "/assets/pick-drop/logo.svg"; // same artwork as the app's launcher icon
 export const PD_APK_URL = "/downloads/PickDropManager.apk";
 export const PD_VERSION = "2.0.0";
-export const PD_APK_SIZE = "__PD_SIZE__";
+export const PD_APK_SIZE = "13 MB";
 
 export const WEBSITE_URL = "https://mamberdigitalsolutions.com/";
 

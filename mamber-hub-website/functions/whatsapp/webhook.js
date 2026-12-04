@@ -22,6 +22,7 @@
 
 import {
   WHATSAPP_URL, WEBSITE_URL, SOCIAL_LINKS, PLANS, QZ_PLANS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, APK_URL,
+  PD_APK_URL, PD_VERSION,
 } from "../../src/links.js";
 import { askAgent } from "../../src/chatAgent.js";
 
@@ -95,6 +96,18 @@ const APPS = {
       "Google Play par jald aa raha hai.",
     ],
     links: withCompanyLinks(["Website", `${WEBSITE_URL}qissabaaz`]),
+  },
+  7: {
+    title: "Pick & Drop Manager (van app)",
+    lines: [
+      "Pick & drop aur school van walon ke liye Android app: passengers, trips, fuel, kharche aur monthly fees.",
+      "WhatsApp par fee reminder ek tap mein. Internet ke baghair chalti hai, data aap ke phone mein rehta hai.",
+      `Free app, version ${PD_VERSION}.`,
+    ],
+    links: withCompanyLinks(
+      ["Download (Android APK)", `${WEBSITE_URL.replace(/\/$/, "")}${PD_APK_URL}`],
+      ["Website", `${WEBSITE_URL}pick-drop-manager`],
+    ),
   },
 };
 

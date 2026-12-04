@@ -6,7 +6,7 @@
 import {
   COMPANY_NAME, WEBSITE_URL, WHATSAPP_URL, SUPPORT_EMAIL, SOCIAL_LINKS,
   PLANS, QZ_PLANS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, SCHOOL_PAY_NUMBER,
-  APK_URL, PLAY_STORE_URL, QZ_PLAY_URL, SCHOOL_WIN_URL,
+  APK_URL, PLAY_STORE_URL, QZ_PLAY_URL, SCHOOL_WIN_URL, PD_APK_URL, PD_VERSION,
 } from "./links.js";
 
 export const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -38,11 +38,13 @@ APPS
    Demo and price on WhatsApp. Page: ${WEBSITE_URL}burger-point
 4. Qissabaaz (short drama app, Android): first episodes of every drama are free.
    Plans: ${plansText(QZ_PLANS)}. ${QZ_PLAY_URL ? `Download: ${QZ_PLAY_URL}.` : "Coming soon on Google Play."} Page: ${WEBSITE_URL}qissabaaz
-5. Glow Beauty (online store, https://glowbeautypk.com/): cosmetics, clothes, CUTOUT kids tracksuits, shoes and watches. Delivery Rs 300 across Pakistan. Cash on Delivery, JazzCash and Easypaisa.`;
+5. Pick & Drop Manager (free Android app for pick & drop and school van owners): passengers, daily trips with pickup/drop checklist, fuel, expenses, maintenance and monthly fees, profit reports, and WhatsApp fee reminders. Works offline; all data stays on the user's phone (backup/restore to a file). Version ${PD_VERSION}, Android 8.0+.
+   Download: ${WEBSITE_URL.replace(/\/$/, "")}${PD_APK_URL}. Page: ${WEBSITE_URL}pick-drop-manager
+6. Glow Beauty (online store, https://glowbeautypk.com/): cosmetics, clothes, CUTOUT kids tracksuits, shoes and watches. Delivery Rs 300 across Pakistan. Cash on Delivery, JazzCash and Easypaisa.`;
 
 const CHANNEL_NOTE = {
   website: "The visitor is chatting on our website. You can share links.",
-  whatsapp: "The customer is chatting with us on WhatsApp. Plain text only: no markdown headings or tables; *single asterisks* for bold. They can type a number from our menu (1 Glow Beauty, 2 Mamber Hub, 3 School Management, 4 Burger Point, 5 Social media, 6 Qissabaaz) or \"menu\" to see it again.",
+  whatsapp: "The customer is chatting with us on WhatsApp. Plain text only: no markdown headings or tables; *single asterisks* for bold. They can type a number from our menu (1 Glow Beauty, 2 Mamber Hub, 3 School Management, 4 Burger Point, 5 Social media, 6 Qissabaaz, 7 Pick & Drop Manager) or \"menu\" to see it again.",
 };
 
 export const FALLBACK = `Maazrat, abhi jawab nahi de sakte. Meharbani karke WhatsApp par rabta karein: ${WA_NUMBER} (${WHATSAPP_URL})`;

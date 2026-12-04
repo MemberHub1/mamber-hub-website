@@ -3,7 +3,7 @@ import {
   ArrowRight, BarChart3, ChevronDown, Download, ListChecks, Monitor, MessageCircle, Printer,
   Settings, ShoppingBag, Smartphone, UtensilsCrossed, Users, Wallet, WifiOff,
 } from "lucide-react";
-import PageTopBar from "./PageTopBar";
+import AppHeader from "./AppHeader";
 import SiteFooter, { SOCIAL_ICONS, SOCIAL_COLORS } from "./SiteFooter";
 import {
   BP_APK_URL, BP_COMPUTER_URL, BP_LOGO, BP_NAME, SOCIAL_LINKS, SUPPORT_PHONE, WA_BURGER_POINT,
@@ -82,8 +82,20 @@ export default function BurgerPoint() {
 
   return (
     <div className="site company">
-      <PageTopBar variant="burger" />
-      <main>
+      <AppHeader
+        logo={BP_LOGO}
+        name="Burger"
+        nameEm="Point"
+        tagline="Food POS by Qamar Sons"
+        links={[
+          { href: "#screens", label: "App Screens" },
+          { href: "#features", label: "Features" },
+          { href: "#how", label: "How it Works" },
+          { href: "#faq", label: "FAQ" },
+        ]}
+        cta={{ href: "#download", label: "Download" }}
+      />
+      <main id="top">
         <section className="hero company-hero">
           <div className="hero-copy">
             <img className="bp-logo" src={BP_LOGO} alt={`${BP_NAME} logo`} width="96" height="96" />
@@ -103,7 +115,7 @@ export default function BurgerPoint() {
           </div>
         </section>
 
-        <section className="section centered">
+        <section id="screens" className="section centered">
           <p className="eyebrow center">APP SCREENS</p>
           <h2>A closer look at <span>the app</span></h2>
           <p className="section-sub">Real screens from the {BP_NAME} app.</p>
@@ -145,7 +157,7 @@ export default function BurgerPoint() {
           </div>
         </section>
 
-        <section className="section light">
+        <section id="features" className="section light">
           <p className="eyebrow center">FEATURES</p>
           <h2>Everything the <span>shop needs</span></h2>
           <p className="section-sub">Built for busy shops, and simple enough for one person to run.</p>
@@ -160,7 +172,7 @@ export default function BurgerPoint() {
           </div>
         </section>
 
-        <section className="section process">
+        <section id="how" className="section process">
           <p className="eyebrow center">SIMPLE PROCESS</p>
           <h2>How {BP_NAME} <span>Works</span></h2>
           <p className="section-sub">From install to your first bill in four steps.</p>

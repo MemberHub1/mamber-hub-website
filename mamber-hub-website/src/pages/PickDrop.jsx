@@ -3,7 +3,7 @@ import {
   ArrowRight, BarChart3, Bell, Car, ChevronDown, Download, Fuel, HardDrive, MessageCircle,
   Route, ShieldCheck, Users, Wallet, WifiOff, Wrench,
 } from "lucide-react";
-import PageTopBar from "./PageTopBar";
+import AppHeader from "./AppHeader";
 import SiteFooter, { SOCIAL_ICONS, SOCIAL_COLORS } from "./SiteFooter";
 import {
   PD_APK_SIZE, PD_APK_URL, PD_LOGO, PD_NAME, PD_VERSION, MIN_ANDROID, SOCIAL_LINKS,
@@ -67,8 +67,18 @@ export default function PickDrop() {
 
   return (
     <div className="site company">
-      <PageTopBar variant="pickdrop" />
-      <main>
+      <AppHeader
+        logo={PD_LOGO}
+        name="Pick & Drop"
+        nameEm="Manager"
+        links={[
+          { href: "#features", label: "Features" },
+          { href: "#how", label: "How it Works" },
+          { href: "#faq", label: "FAQ" },
+        ]}
+        cta={{ href: "#download", label: "Download" }}
+      />
+      <main id="top">
         <section className="hero company-hero">
           <div className="hero-copy">
             <img className="bp-logo" src={PD_LOGO} alt={`${PD_NAME} logo`} width="96" height="96" />
@@ -136,7 +146,7 @@ export default function PickDrop() {
           </div>
         </section>
 
-        <section className="section process">
+        <section id="how" className="section process">
           <p className="eyebrow center">SIMPLE PROCESS</p>
           <h2>Start in <span>Four Steps</span></h2>
           <p className="section-sub">No setup fee and no training needed.</p>

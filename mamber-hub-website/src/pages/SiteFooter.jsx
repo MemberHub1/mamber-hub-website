@@ -25,6 +25,7 @@ const VARIANTS = {
       { to: "/qissabaaz", label: "Qissabaaz" },
       { to: "/burger-point", label: "Burger Point" },
       { to: "/pick-drop-manager", label: "Pick & Drop Manager" },
+      { to: "/gorento", label: "GORENTO (Rent a Car)" },
       { href: "/school-app/", label: "School Web App" },
       { to: "/about", label: "About Us" },
     ],

@@ -9,9 +9,11 @@ import {
   SCHOOL_WEB_URL, SCHOOL_WIN_URL, SCHOOL_WIN_READY, SUPPORT_PHONE, WHATSAPP_URL,
   DOWNLOAD_URL, DOWNLOAD_LABEL, QZ_LOGO, QZ_VERSION,
   WA_MAMBER_HUB, WA_SCHOOL, WA_QISSABAAZ, WA_BURGER_POINT, BP_NAME, BP_LOGO,
-  WA_PICK_DROP, PD_NAME, PD_LOGO, PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD
+  WA_PICK_DROP, PD_NAME, PD_LOGO, PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
+  GR_NAME, GR_LOGO, WA_GORENTO
 } from "../links";
 import { QzGetButton } from "./Qissabaaz";
+import { GrGetButton } from "./Gorento";
 import SiteFooter from "./SiteFooter";
 
 const apps = [
@@ -86,6 +88,20 @@ const apps = [
     whatsapp: WA_PICK_DROP,
     actions: [{ label: "Download APK", href: PD_APK_URL, icon: Download, primary: true }],
   },
+  {
+    id: "gorento",
+    name: GR_NAME,
+    logo: GR_LOGO,
+    tagline: "Car rental management for rent a car businesses",
+    text: "Vehicles, bookings, customers, drivers, payments, expenses and reports for your rent a car, in one Android app. Free for up to 3 vehicles.",
+    platforms: [{ icon: Smartphone, label: "Android" }],
+    version: "Coming soon on Google Play",
+    highlights: ["Fleet: available, rented or in service", "Bookings with no double booking", "PDF invoices on WhatsApp", "Revenue, profit & loss reports"],
+    page: "/gorento",
+    whatsapp: WA_GORENTO,
+    grButton: true,
+    actions: [],
+  },
 ];
 
 const reasons = [
@@ -119,6 +135,7 @@ export default function Home() {
           <Link to="/qissabaaz" onClick={close}>Qissabaaz</Link>
           <Link to="/burger-point" onClick={close}>Burger Point</Link>
           <Link to="/pick-drop-manager" onClick={close}>Pick &amp; Drop</Link>
+          <Link to="/gorento" onClick={close}>GORENTO</Link>
           <a href="#contact" onClick={close}>Contact</a>
           <a className="nav-cta" href="#apps" onClick={close}>Get the Apps</a>
         </nav>
@@ -179,6 +196,7 @@ export default function Home() {
                 </ul>
                 <div className="app-actions">
                   {a.getButton && <QzGetButton size={17} />}
+                  {a.grButton && <GrGetButton size={17} />}
                   {a.whatsapp && (
                     <a className="btn outline" href={a.whatsapp} target="_blank" rel="noreferrer">
                       <MessageCircle size={17} /> Ask on WhatsApp

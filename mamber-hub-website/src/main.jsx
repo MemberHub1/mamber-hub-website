@@ -17,6 +17,7 @@ import Qissabaaz from "./pages/Qissabaaz";
 import QissabaazPolicy from "./pages/QissabaazPolicy";
 import BurgerPoint from "./pages/BurgerPoint";
 import PickDrop from "./pages/PickDrop";
+import Gorento from "./pages/Gorento";
 import { PAGE_TITLES } from "./pageTitles";
 
 // Sets the page title when the visitor moves to another page inside the app.
@@ -54,6 +55,8 @@ createRoot(document.getElementById("root")).render(
       <Route path="/burger-point" element={<BurgerPoint />} />
 
       <Route path="/pick-drop-manager" element={<PickDrop />} />
+
+      <Route path="/gorento" element={<Gorento />} />
 
       <Route path="/contact" element={<ContactUs />} />
 

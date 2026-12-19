@@ -15,6 +15,7 @@ export const PAGE_TITLES = {
   "/qissabaaz/delete-account": "Delete Your Qissabaaz Account | Mamber Digital Solutions",
   "/burger-point": "Burger Point Food POS for Pizza and Burger Shops | Qamar Sons",
   "/pick-drop-manager": "Pick & Drop Manager App for Van Owners | Mamber Digital Solutions",
+  "/gorento": "GORENTO Car Rental Management App for Rent a Car | Mamber Digital Solutions",
   "/privacy-policy": "Privacy Policy | Mamber Digital Solutions",
   "/terms": "Terms and Conditions | Mamber Digital Solutions",
   "/delete-account": "Delete Your Mamber Hub Account | Mamber Digital Solutions",

@@ -23,6 +23,7 @@
 import {
   WHATSAPP_URL, WEBSITE_URL, SOCIAL_LINKS, PLANS, QZ_PLANS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, APK_URL,
   PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
+  GR_PLAY_URL,
 } from "../../src/links.js";
 import { askAgent } from "../../src/chatAgent.js";
 
@@ -109,6 +110,19 @@ const APPS = {
     links: withCompanyLinks(
       ["Download (Android APK)", `${WEBSITE_URL.replace(/\/$/, "")}${PD_APK_URL}`],
       ["Website", `${WEBSITE_URL}pick-drop-manager`],
+    ),
+  },
+  8: {
+    title: "GORENTO (Rent a Car app)",
+    lines: [
+      "Rent a car walon ke liye Android app: gaariyan, bookings, customers, drivers, payments, kharche aur reports.",
+      "PDF invoice WhatsApp par share karein. Urdu aur English. Data aap ke phone mein rehta hai.",
+      "Basic: free (3 gaariyon tak). Starter: Rs 4,999 / month (15 gaariyan). Professional: Rs 9,999 / month (50 gaariyan).",
+      GR_PLAY_URL ? "Google Play par available hai." : "Google Play par jald aa raha hai.",
+    ],
+    links: withCompanyLinks(
+      ...(GR_PLAY_URL ? [["Google Play", GR_PLAY_URL]] : []),
+      ["Website", `${WEBSITE_URL}gorento`],
     ),
   },
 };

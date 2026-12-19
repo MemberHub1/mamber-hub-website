@@ -90,6 +90,11 @@ const PAGES = {
     description:
       "Pick & Drop Manager: offline Android app for pick and drop and school van owners. Passengers, trips, fuel, expenses and fees, WhatsApp reminders. 15 days free, then Rs 4,000 for 6 months.",
   },
+  "/gorento": {
+    title: "GORENTO Car Rental Management App for Rent a Car | Mamber Digital Solutions",
+    description:
+      "GORENTO: Android app for rent a car businesses in Pakistan. Vehicles, bookings, customers, drivers, payments, expenses and reports. Free for up to 3 vehicles. Coming soon on Google Play.",
+  },
   "/privacy-policy": {
     title: "Privacy Policy | Mamber Digital Solutions",
     description: "Privacy policy of Mamber Digital Solutions, Lahore, for its apps and website.",

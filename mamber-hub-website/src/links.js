@@ -138,3 +138,20 @@ export const QZ_PLANS = [
   { id: "premium", name: "Premium", price: 999, badge: "3 days free", tagline: "Everything, with no ads.",
     features: ["All episodes of all dramas", "No ads anywhere", "3-day free trial for new subscribers"] },
 ];
+
+// GORENTO: car rental (rent a car) management app for Android. In closed testing on Google Play.
+// GR_PLAY_URL: paste the Play Store link once the app is live in production; until then
+// every GORENTO button shows "Coming soon on Google Play".
+export const GR_NAME = "GORENTO";
+export const GR_LOGO = "/assets/gorento/logo.png"; // the app's Play Store icon
+export const GR_PACKAGE = "com.mamber.gorento";
+export const GR_PLAY_URL = "";
+export const GR_PLANS = [
+  { id: "basic", name: "Basic", price: 0, vehicles: 3, tagline: "Free forever for small fleets.",
+    features: ["Up to 3 vehicles", "Bookings, customers & drivers", "Monthly reports"] },
+  { id: "starter", name: "Starter", price: 4999, vehicles: 15, tagline: "For a growing rent a car.",
+    features: ["Up to 15 vehicles", "Everything in Basic", "All reports & PDF invoices"] },
+  { id: "professional", name: "Professional", price: 9999, vehicles: 50, badge: "Most popular", tagline: "For large fleets and teams.",
+    features: ["Up to 50 vehicles", "Everything in Starter", "Team & permissions"] },
+];
+export const WA_GORENTO = waLink("Assalam o Alaikum, mujhe GORENTO (Rent a Car app) ke bare mein maloomat chahiye.");

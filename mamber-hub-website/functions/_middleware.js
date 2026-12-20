@@ -90,6 +90,14 @@ const PAGES = {
     description:
       "Pick & Drop Manager: offline Android app for pick and drop and school van owners. Passengers, trips, fuel, expenses and fees, WhatsApp reminders. 15 days free, then Rs 4,000 for 6 months.",
   },
+  "/vanly/privacy": {
+    title: "VANLY Privacy Policy | Mamber Digital Solutions",
+    description: "How the VANLY app keeps your pick & drop records on your phone, and how Google AdMob and Google Play handle ads and VANLY Premium.",
+  },
+  "/vanly/delete-account": {
+    title: "Delete Your VANLY Account | Mamber Digital Solutions",
+    description: "How to delete your VANLY account and all of its data from your phone.",
+  },
   "/gorento": {
     title: "GORENTO Car Rental Management App for Rent a Car | Mamber Digital Solutions",
     description:

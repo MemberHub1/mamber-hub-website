@@ -28,7 +28,7 @@ COMPANY
 
 APPS
 1. Mamber Hub (Android app for paid video groups): teachers, academies and creators run their own group, and members join with a monthly plan to watch that group's videos in the app. Each group has its own monthly fee, with a Basic plan (with ads) and a Premium plan (no ads), paid through Google Play; cancel any time in Play Store. Sign up free with Google or email.
-   Want your own group? Contact us on WhatsApp and we set it up in your name; group admins pay no joining fee, and Google Play and Mamber Hub keep their share of each member's payment. It is for any allowed content: classes, courses or entertainment. Members can't see each other. There are no referral codes.
+   Want your own group? Contact us on WhatsApp and we set it up in your name; group admins pay no joining fee, and Google Play and Mamber Hub keep their share of each member's payment. It is for any allowed content: classes, courses or entertainment. Members can't see each other. There are no referral codes. Before deleting an account, a member must first cancel the group plan in Play Store > Payments & subscriptions, otherwise Google Play can keep charging.
    Download: ${PLAY_STORE_URL || APK_URL}. Page: ${WEBSITE_URL}mamber-hub
 2. School Management System (for private schools): admissions, attendance, timetable, exams, fees and reports, in Urdu and English. Windows app and web app.
    ${SCHOOL_DEMO_DAYS}-day free demo, then Rs ${SCHOOL_PRICE_PKR} per month. Payment by EasyPaisa or JazzCash to ${SCHOOL_PAY_NUMBER}.

@@ -23,11 +23,21 @@ function DeleteAccount() {
         </p>
 
         <div className="contact-card">
+          <h2>Before you delete: cancel your group plan</h2>
+          <p>
+            If you pay for a group, cancel the plan in Google Play first:{" "}
+            <strong>Play Store → Profile → Payments &amp; subscriptions → Subscriptions →
+            Mamber Hub → Cancel</strong>. Deleting your account does not cancel a group plan by
+            itself, and Google Play may keep charging you until you cancel it.
+          </p>
+        </div>
+
+        <div className="contact-card">
           <h2>Option 1: Delete it yourself in the app</h2>
           <p>
             Open Mamber Hub, go to <strong>Profile</strong> and tap{" "}
             <strong>Delete my account</strong>. Confirm, and your account and
-            data are removed right away.
+            profile are removed right away.
           </p>
         </div>
 
@@ -35,7 +45,7 @@ function DeleteAccount() {
           <h2>Option 2: Ask an admin</h2>
           <p>
             A Mamber Hub admin can permanently delete your account from the
-            app. Your account and data are removed right away.
+            app. Your account and profile are removed right away.
           </p>
         </div>
 
@@ -58,22 +68,17 @@ function DeleteAccount() {
         </div>
 
         <div className="contact-card">
-          <h2>Your Google Play subscription</h2>
-          <p>
-            Deleting your account from the app also stops your Google Play
-            subscription from renewing. You can also cancel it yourself at any
-            time in the Play Store: <strong>Profile → Payments &amp; subscriptions
-            → Subscriptions → Mamber Hub → Cancel</strong>.
-          </p>
-        </div>
-
-        <div className="contact-card">
           <h2>What is deleted</h2>
           <ul>
             <li>Your account and sign-in details (name, email, phone number).</li>
-            <li>Your profile, profile photo, referral code and membership plan details.</li>
+            <li>Your profile, profile photo, old referral code and older plan details.</li>
             <li>Your notification token and any files you uploaded.</li>
           </ul>
+          <h2>What to ask us for</h2>
+          <p>
+            Your comments, reactions and plan records inside paid groups are not removed by the
+            button in the app. Use Option 3 and we will delete them too.
+          </p>
           <h2>What may be kept</h2>
           <p>
             Basic payment records (amount, date and status) may be kept for up

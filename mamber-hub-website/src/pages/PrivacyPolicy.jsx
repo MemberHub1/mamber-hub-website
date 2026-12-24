@@ -8,11 +8,11 @@ const sections = [
     title: "1. Who We Are",
     body: (
       <p>
-        Mamber Hub ("we", "us", "our") is a membership app for Android,
-        together with this website. Members can watch member videos with a
-        Basic or Premium plan, and admins manage members, plans and payments
-        in one place. This policy
-        applies to the Mamber Hub app and website.
+        Mamber Hub ("we", "us", "our") is an Android app for paid video groups, made by
+        Mamber Digital Solutions in Lahore, Pakistan. Group admins (teachers, academies and
+        creators) run a group, and members join it with a monthly plan to watch its videos.
+        This policy applies to the Mamber Hub app and to this website. Our other apps have
+        their own privacy policies.
       </p>
     ),
   },
@@ -22,18 +22,26 @@ const sections = [
       <>
         <p><strong>Information you give us:</strong></p>
         <ul>
-          <li>Account details: name, email address, WhatsApp/phone number and password (passwords are stored in encrypted form by our login provider; we never see them). If you sign in with Google, we receive your name, email address and profile picture from your Google account.</li>
-          <li>Profile and membership details: profile photo (if you add one), email verification status, join date, your personal referral code, who referred you, and your membership plan (Basic or Premium) with its start and expiry dates.</li>
-          <li>Subscription and purchase records: Basic and Premium are monthly subscriptions bought through Google Play. Google Play handles the payment; we receive the purchase details from Google (plan, order number, purchase token, start, renewal and expiry dates, and whether the subscription is active, cancelled or refunded). We never receive or store your card, bank or wallet details. Records of plans paid before November 2026 (plan, amount, date, status and the payment reference or screenshot you uploaded then) are also kept.</li>
-          <li>Messages and problem reports you send to our support team.</li>
+          <li>Account details: name, email address, WhatsApp number and password (passwords are stored in encrypted form by our login provider; we never see them). If you sign in with Google, we receive your name, email address and profile picture from your Google account.</li>
+          <li>Profile details: a profile photo, if you add one, and your email verification status.</li>
+          <li>Group activity: the groups you join, the videos you open, your reactions, comments and reports, and the people you block.</li>
+          <li>Plan and purchase records: group plans are monthly subscriptions bought through Google Play. Google Play handles the payment; we receive the purchase details from Google (plan, order number, purchase token, renewal and expiry dates, and whether the plan is active, cancelled or refunded). We never receive or store your card, bank or wallet details for these payments.</li>
+          <li>Older records: accounts made before December 2026 may also have a referral code and records of plans paid by EasyPaisa or JazzCash (amount, date, status and the payment reference or screenshot you sent). Referral codes are no longer used.</li>
+          <li>Messages, feedback and problem reports you send to our support team.</li>
+        </ul>
+        <p><strong>More, if you are a group admin:</strong></p>
+        <ul>
+          <li>Your group's name, picture, description and prices, and the videos and thumbnails you upload.</li>
+          <li>The EasyPaisa, JazzCash or bank account you give us to receive your earnings, and records of your earnings and payouts.</li>
         </ul>
         <p><strong>Information collected automatically:</strong></p>
         <ul>
           <li>A device notification token, so we can send you app notifications.</li>
           <li>Basic technical and security data such as sign-in times and failed sign-in attempts, used to protect your account.</li>
-          <li>Advertising data (members who see ads only): our ads partner Google AdMob collects your device's advertising ID, approximate location based on your IP address, how you interact with ads, and diagnostic information about ad performance.</li>
+          <li>Advertising data (people who see ads only): our ads partner Google AdMob collects your device's advertising ID, approximate location based on your IP address, how you interact with ads, and diagnostic information about ad performance.</li>
+          <li>On this website: Google Tag Manager may use cookies to measure visits. Messages you type in the website chat are processed by an AI service on Cloudflare to answer you. Please don't write passwords or payment details there.</li>
         </ul>
-        <p>We do not collect your precise (GPS) location, contacts or browsing history, and we only access photos or files that you choose to upload.</p>
+        <p>We do not collect your precise (GPS) location, contacts or browsing history, and we only access photos, videos or files that you choose to upload.</p>
       </>
     ),
   },
@@ -41,28 +49,31 @@ const sections = [
     title: "3. How We Use Information",
     body: (
       <ul>
-        <li>To create and manage your account and membership, and to verify your email address.</li>
-        <li>To check your Google Play purchase with Google, activate and renew your plan, and track membership payments.</li>
-        <li>To show videos and content shared with members.</li>
-        <li>To create your referral code and record who invited you.</li>
-        <li>To show ads to members on the Basic plan or without a plan. Premium members do not see ads.</li>
-        <li>To send important notifications about your account, payments and plan.</li>
+        <li>To create and manage your account, and to verify your email address.</li>
+        <li>To check your Google Play purchase with Google, open the group you paid for and keep your plan up to date.</li>
+        <li>To show group videos, reactions and comments, and to count views.</li>
+        <li>To calculate group admins' earnings and send their payouts.</li>
+        <li>To review videos, comments and reports, and to remove content that breaks our rules.</li>
+        <li>To show ads to members on a group's Basic plan and to people without a plan. Members on a group's Premium plan do not see ads in that group.</li>
+        <li>To send important notifications about your account, plan, groups and new videos.</li>
         <li>To keep the app secure, for example by temporarily locking sign-in after repeated wrong passwords.</li>
         <li>To answer your support requests.</li>
       </ul>
     ),
   },
   {
-    title: "4. Sharing of Information",
+    title: "4. Who Can See Your Information",
     body: (
       <>
-        <p>We do not sell your personal information. We share it only:</p>
+        <p>We do not sell your personal information. It is seen only by:</p>
         <ul>
-          <li>With Mamber Hub admins, who can see your name, contact details, profile, plan and payment status.</li>
-          <li>With service providers that run the app for us: Google Firebase (sign-in, database and notifications), Google Play (subscription payments) and Cloudflare (website hosting, file and video storage, and subscription records). They process data only on our instructions.</li>
-          <li>With Google AdMob, which shows ads in the app and receives the advertising data described above. Google uses this data as described in{" "}
+          <li>Other members: they never see that you are in a group, or your phone number or email address. If you comment, they see your first name and the comment.</li>
+          <li>The admin of a group you join: your name, your plan, and your join and renewal dates. Your phone number and email address are not shown to them.</li>
+          <li>The Mamber Hub team: your account, contact, plan and payment records, and all group videos and comments, to run the app, give support and check reports.</li>
+          <li>Service providers that run the app for us: Google Firebase (sign-in, database and notifications), Google Play (subscription payments) and Cloudflare (website hosting, file and video storage, and group and plan records). They process data only on our instructions.</li>
+          <li>Google AdMob, which shows ads in the app and receives the advertising data described above. Google uses this data as described in{" "}
             <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses information from apps that use its services</a>.</li>
-          <li>When required by law or to protect the rights and safety of our users.</li>
+          <li>Authorities, when required by law or to protect the rights and safety of our users.</li>
         </ul>
       </>
     ),
@@ -72,12 +83,12 @@ const sections = [
     body: (
       <>
         <p>
-          Members on the Basic plan, and members without a plan, may see banner ads
-          provided by Google AdMob. Members with an active Premium plan see no ads.
+          Members on a group's Basic plan, and people without a plan, may see banner and
+          full-screen ads from Google AdMob. A group's Premium plan has no ads.
         </p>
         <ul>
           <li>You can reset or delete your advertising ID, or opt out of personalized ads, in your phone's settings (Settings &rarr; Google &rarr; Ads, or Settings &rarr; Privacy &rarr; Ads).</li>
-          <li>You can switch to Premium at any time to remove ads.</li>
+          <li>You can move to a group's Premium plan at any time to remove ads.</li>
         </ul>
       </>
     ),
@@ -98,8 +109,11 @@ const sections = [
     body: (
       <p>
         We keep your information while your account is active. When you
-        delete your account, your personal data is deleted within 30 days,
-        except records we must keep by law or to resolve disputes.
+        delete your account in the app, your account, profile, support messages and
+        older plan records are removed right away. Records inside paid groups (your group plan
+        records, reactions and comments) are not removed by that step: ask us by
+        email or WhatsApp and we will delete them within 30 days, except payment and
+        earnings records we must keep by law or to resolve disputes.
       </p>
     ),
   },
@@ -107,7 +121,9 @@ const sections = [
     title: "8. Your Choices and Account Deletion",
     body: (
       <p>
-        You can view and update your profile inside the app. You can delete
+        You can view and update your profile inside the app, and cancel a group plan at any
+        time in Google Play. Deleting your account does not cancel a group plan, so cancel
+        it in Google Play first. You can delete
         your account at any time from the app (Profile &rarr; Delete my
         account), through an admin, or by contacting us, as explained on our{" "}
         <Link to="/delete-account">Delete Account</Link> page.
@@ -167,7 +183,7 @@ function PrivacyPolicy() {
           </p>
         </div>
 
-        <p className="contact-intro">Last updated: 30 October 2026</p>
+        <p className="contact-intro">Last updated: 24 December 2026</p>
       </div>
     </div>
   );

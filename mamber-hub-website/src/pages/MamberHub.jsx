@@ -38,6 +38,16 @@ const plans = [
   { name: "Premium", text: "The same videos, without ads.", points: ["All group videos", "Like and comment", "No ads"] },
 ];
 
+// Screens from the Google Play listing (sample data).
+const screens = [
+  { src: "/assets/mamber-hub/mh-groups.jpg", label: "Join paid groups" },
+  { src: "/assets/mamber-hub/mh-plans.jpg", label: "Choose Basic or Premium" },
+  { src: "/assets/mamber-hub/mh-videos.jpg", label: "Members-only videos" },
+  { src: "/assets/mamber-hub/mh-admin.jpg", label: "Admin panel & earnings" },
+  { src: "/assets/mamber-hub/mh-upload.jpg", label: "Upload videos" },
+  { src: "/assets/mamber-hub/mh-members.jpg", label: "Your members" },
+];
+
 const faqs = [
   ["Is the app free to download?", "Yes. Downloading the app and creating an account are free. You pay only when you join a paid group."],
   ["How much does a group cost?", "Every group has its own monthly fee. You see the price in the app before you pay."],
@@ -48,7 +58,7 @@ const faqs = [
   ["What kind of videos can a group have?",
     "Classes, courses, entertainment and more, as long as the content is your own and follows Google Play rules and the law. A new group's first videos are checked before members see them."],
   ["How do I get help?", "Report a problem or chat with support inside the app, or message us on WhatsApp."],
-  ["How can I delete my account?", "Open the app, go to Profile and tap “Delete my account”."],
+  ["How can I delete my account?", "First cancel your group plan in Play Store → Payments & subscriptions, so you are not charged again. Then open the app, go to Profile and tap “Delete my account”."],
 ];
 
 function PlayButton({ className = "btn primary" }) {
@@ -87,6 +97,7 @@ export default function MamberHub() {
         links={[
           { href: "#members", label: "For Members" },
           { href: "#admins", label: "For Group Admins" },
+          { href: "#screens", label: "App Screens" },
           { href: "#pricing", label: "Plans" },
           { href: "#faq", label: "FAQ" },
         ]}
@@ -131,6 +142,20 @@ export default function MamberHub() {
             <a className="btn dark" href={WA_MH_GROUP} target="_blank" rel="noreferrer">
               <MessagesSquare size={18} /> Ask for a group on WhatsApp
             </a>
+          </div>
+        </section>
+
+        <section id="screens" className="section light">
+          <p className="eyebrow center">APP SCREENS</p>
+          <h2>A closer look at <span>the app</span></h2>
+          <p className="section-sub">Shown with sample data. Every group sets its own prices.</p>
+          <div className="bp-shots">
+            {screens.map(({ src, label }) => (
+              <figure key={label}>
+                <img src={src} alt={`Mamber Hub app: ${label}`} width="540" height="960" loading="lazy" />
+                <figcaption>{label}</figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 

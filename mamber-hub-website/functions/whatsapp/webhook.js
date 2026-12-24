@@ -23,7 +23,7 @@
 import {
   WHATSAPP_URL, WEBSITE_URL, SOCIAL_LINKS, PLANS, QZ_PLANS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, APK_URL,
   PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
-  GR_PLAY_URL,
+  GR_PLAY_URL, VN_PLAY_URL,
 } from "../../src/links.js";
 import { askAgent } from "../../src/chatAgent.js";
 
@@ -123,6 +123,19 @@ const APPS = {
     links: withCompanyLinks(
       ...(GR_PLAY_URL ? [["Google Play", GR_PLAY_URL]] : []),
       ["Website", `${WEBSITE_URL}gorento`],
+    ),
+  },
+  9: {
+    title: "VANLY (van manager app)",
+    lines: [
+      "School van, office van aur pick & drop walon ke liye Android app: passengers, monthly fees, fuel, kharche, maintenance aur munafay ki reports.",
+      "WhatsApp par fee reminder, PDF report aur backup. Data aap ke phone mein rehta hai.",
+      "Free hai (ads ke saath).",
+      VN_PLAY_URL ? "Google Play par available hai." : "Google Play par jald aa rahi hai.",
+    ],
+    links: withCompanyLinks(
+      ...(VN_PLAY_URL ? [["Google Play", VN_PLAY_URL]] : []),
+      ["Website", `${WEBSITE_URL}vanly`],
     ),
   },
 };

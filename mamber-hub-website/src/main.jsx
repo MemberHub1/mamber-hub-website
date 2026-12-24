@@ -18,6 +18,7 @@ import QissabaazPolicy from "./pages/QissabaazPolicy";
 import BurgerPoint from "./pages/BurgerPoint";
 import PickDrop from "./pages/PickDrop";
 import Gorento from "./pages/Gorento";
+import Vanly from "./pages/Vanly";
 import VanlyPolicy from "./pages/VanlyPolicy";
 import { PAGE_TITLES } from "./pageTitles";
 
@@ -58,6 +59,8 @@ createRoot(document.getElementById("root")).render(
       <Route path="/pick-drop-manager" element={<PickDrop />} />
 
       <Route path="/gorento" element={<Gorento />} />
+
+      <Route path="/vanly" element={<Vanly />} />
 
       <Route path="/vanly/privacy" element={<VanlyPolicy kind="privacy" />} />
 

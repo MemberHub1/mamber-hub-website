@@ -8,9 +8,16 @@ function ContactUs() {
 
   const sendMessage = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Mamber Hub enquiry from ${form.name || "website visitor"}`);
+    const subject = encodeURIComponent(`Website enquiry from ${form.name || "website visitor"}`);
     const body = encodeURIComponent(`${form.message}\n\nName: ${form.name}\nEmail: ${form.email}`);
     window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  const sendWhatsApp = (e) => {
+    const formEl = e.currentTarget.form;
+    if (!formEl.reportValidity()) return;
+    const text = encodeURIComponent(`${form.message}\n\nName: ${form.name}\nEmail: ${form.email}`);
+    window.open(`${WHATSAPP_URL}?text=${text}`, "_blank", "noopener");
   };
 
   return (
@@ -20,7 +27,7 @@ function ContactUs() {
         <h1>Contact Us</h1>
 
         <p className="contact-intro">
-          Have a question or need help? Contact the Mamber Hub support team.
+          Have a question or need help? Message Mamber Digital Solutions about any of our apps.
         </p>
 
         <div className="contact-card">
@@ -60,7 +67,8 @@ function ContactUs() {
 
           <textarea placeholder="Write your message..." rows="6" value={form.message} onChange={update("message")} required></textarea>
 
-          <button type="submit">Send Message</button>
+          <button type="button" onClick={sendWhatsApp} style={{ marginRight: 10 }}>Send on WhatsApp</button>
+          <button type="submit" style={{ margin: "10px 0 0 0" }}>Send by Email</button>
         </form>
       </div>
     </div>

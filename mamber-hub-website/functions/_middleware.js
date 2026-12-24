@@ -33,12 +33,12 @@ const PAGES = {
   "/": {
     title: "Mamber Digital Solutions | Mamber Hub & School Management System, Lahore",
     description:
-      "Mamber Digital Solutions, Lahore: Mamber Hub membership app for Android and School Management System for private schools (Windows and web), with a 7-day free demo.",
+      "Mamber Digital Solutions, Lahore: apps for communities, schools and small businesses. Mamber Hub, School Management System, Burger Point POS, GORENTO rent a car and VANLY van manager.",
   },
   "/about": {
     title: "About Mamber Digital Solutions | Software Company in Lahore",
     description:
-      "Mamber Digital Solutions is a software company in Lahore that builds Mamber Hub, the School Management System and more apps.",
+      "Mamber Digital Solutions is a software company in Lahore that builds Mamber Hub, the School Management System, Burger Point, GORENTO and VANLY.",
   },
   "/contact": {
     title: "Contact Mamber Digital Solutions | Lahore",
@@ -46,9 +46,9 @@ const PAGES = {
       "Contact Mamber Digital Solutions in Lahore on WhatsApp at 0318-7630194 or by email at supportmemberhub@gmail.com.",
   },
   "/mamber-hub": {
-    title: "Mamber Hub Membership App | Mamber Digital Solutions",
+    title: "Mamber Hub Paid Video Groups App | Mamber Digital Solutions",
     description:
-      "Mamber Hub is the member app by Mamber Digital Solutions. Sign up with your Gmail and watch member videos with a monthly plan from Rs 300.",
+      "Mamber Hub: Android app for paid video groups. Teachers, academies and creators run their own group; members join with a monthly plan through Google Play.",
   },
   "/school-management": {
     title: "School Management System for Private Schools | Mamber Digital Solutions",
@@ -59,36 +59,30 @@ const PAGES = {
     title: "School Management Privacy Policy | Mamber Digital Solutions",
     description: "Privacy policy for the School Management System by Mamber Digital Solutions.",
   },
-  "/qissabaaz": {
-    title: "Qissabaaz Short Drama App | Mamber Digital Solutions",
-    description:
-      "Qissabaaz is a short-drama app by Mamber Digital Solutions. Watch the first episodes of every drama free, and get all episodes with a Basic or Premium plan.",
-  },
   "/qissabaaz/privacy-policy": {
     title: "Qissabaaz Privacy Policy | Mamber Digital Solutions",
     description: "Privacy policy for the Qissabaaz short-drama app by Mamber Digital Solutions.",
+    noindex: true,
   },
   "/qissabaaz/terms": {
     title: "Qissabaaz Terms and Conditions | Mamber Digital Solutions",
     description: "Terms and conditions for using the Qissabaaz short-drama app by Mamber Digital Solutions.",
+    noindex: true,
   },
   "/qissabaaz/child-safety": {
     title: "Qissabaaz Child Safety Standards | Mamber Digital Solutions",
     description: "Child safety standards for the Qissabaaz short-drama app by Mamber Digital Solutions.",
+    noindex: true,
   },
   "/qissabaaz/delete-account": {
     title: "Delete Your Qissabaaz Account | Mamber Digital Solutions",
     description: "How to delete your Qissabaaz account and data, in the app or on this page.",
+    noindex: true,
   },
   "/burger-point": {
     title: "Burger Point Food POS for Pizza and Burger Shops | Qamar Sons",
     description:
       "Burger Point is an offline food POS app for pizza and burger shops, by Qamar Sons in Lahore. Ask for a demo on WhatsApp.",
-  },
-  "/pick-drop-manager": {
-    title: "Pick & Drop Manager App for Van Owners | Mamber Digital Solutions",
-    description:
-      "Pick & Drop Manager: offline Android app for pick and drop and school van owners. Passengers, trips, fuel, expenses and fees, WhatsApp reminders. 15 days free, then Rs 4,000 for 6 months.",
   },
   "/vanly": {
     title: "VANLY Van and Pick & Drop Manager App | Mamber Digital Solutions",
@@ -120,6 +114,13 @@ const PAGES = {
     title: "Delete Your Mamber Hub Account | Mamber Digital Solutions",
     description: "How to delete your Mamber Hub account and data, in the app or on this page.",
   },
+};
+
+// Closed pages: permanent redirects.
+const MOVED = {
+  "/qissabaaz": "/",
+  "/pick-drop-manager": "/vanly",
+  "/downloads/PickDropManager.apk": "/vanly",
 };
 
 const NOT_FOUND = {
@@ -163,6 +164,9 @@ export async function onRequest(context) {
   ) {
     return Response.redirect(SITE + url.pathname + url.search, 301);
   }
+
+  const moved = MOVED[normalisePath(url.pathname)];
+  if (moved) return Response.redirect(SITE + moved, 301);
 
   const response = await next();
 

@@ -5,14 +5,12 @@ import {
   Smartphone, Monitor, Globe, Languages, ShieldCheck, LifeBuoy, RefreshCw
 } from "lucide-react";
 import {
-  APP_VERSION, COMPANY_NAME, COMPANY_LOGO_WHITE, SCHOOL_ICON, SCHOOL_VERSION,
+  COMPANY_NAME, COMPANY_LOGO_WHITE, SCHOOL_ICON, SCHOOL_VERSION,
   SCHOOL_WEB_URL, SCHOOL_WIN_URL, SCHOOL_WIN_READY, SUPPORT_PHONE, WHATSAPP_URL,
-  DOWNLOAD_URL, DOWNLOAD_LABEL, QZ_LOGO, QZ_VERSION,
-  WA_MAMBER_HUB, WA_SCHOOL, WA_QISSABAAZ, WA_BURGER_POINT, BP_NAME, BP_LOGO,
-  WA_PICK_DROP, PD_NAME, PD_LOGO, PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
+  DOWNLOAD_URL, DOWNLOAD_LABEL,
+  WA_MAMBER_HUB, WA_SCHOOL, WA_BURGER_POINT, BP_NAME, BP_LOGO,
   GR_NAME, GR_LOGO, WA_GORENTO, VN_NAME, VN_LOGO, WA_VANLY
 } from "../links";
-import { QzGetButton } from "./Qissabaaz";
 import { GrGetButton } from "./Gorento";
 import { VnGetButton } from "./Vanly";
 import SiteFooter from "./SiteFooter";
@@ -22,11 +20,11 @@ const apps = [
     id: "mamber-hub",
     name: "Mamber Hub",
     logo: "/assets/mamber-hub-logo.png",
-    tagline: "Membership app for communities",
-    text: "Members watch member videos with a Basic or Premium plan, subscribe monthly through Google Play, get notifications and renewal reminders, invite friends and chat with the admin for help.",
+    tagline: "Paid video groups for teachers & creators",
+    text: "Teachers, academies and creators run their own paid video group. Members join with a monthly plan through Google Play and watch the group's videos in the app.",
     platforms: [{ icon: Smartphone, label: "Android" }],
-    version: `Version ${APP_VERSION}`,
-    highlights: ["Member video library", "Google Play subscriptions & notifications", "Invite friends with links", "Admin dashboard & collection analytics"],
+    version: "On Google Play",
+    highlights: ["Your own paid group", "Monthly plans through Google Play", "Earnings dashboard for group admins", "Members can't see each other"],
     page: "/mamber-hub",
     whatsapp: WA_MAMBER_HUB,
     actions: [{ label: DOWNLOAD_LABEL, href: DOWNLOAD_URL, icon: Download, primary: true }],
@@ -50,20 +48,6 @@ const apps = [
       : [{ label: "Open Web App", href: SCHOOL_WEB_URL, icon: ExternalLink, primary: true }],
   },
   {
-    id: "qissabaaz",
-    name: "Qissabaaz",
-    logo: QZ_LOGO,
-    tagline: "Short dramas made for your phone",
-    text: "Turkish, Pakistani, Indian and Chinese dramas in short episodes. Swipe up for the next one; the first episodes of every drama are free.",
-    platforms: [{ icon: Smartphone, label: "Android" }],
-    version: `Version ${QZ_VERSION}`,
-    highlights: ["Short vertical episodes", "Free episodes, no account needed", "Basic & ad-free Premium plans", "Like, comment & share"],
-    page: "/qissabaaz",
-    whatsapp: WA_QISSABAAZ,
-    getButton: true,
-    actions: [],
-  },
-  {
     id: "burger-point",
     name: BP_NAME,
     logo: BP_LOGO,
@@ -75,19 +59,6 @@ const apps = [
     page: "/burger-point",
     whatsapp: WA_BURGER_POINT,
     actions: [],
-  },
-  {
-    id: "pick-drop",
-    name: PD_NAME,
-    logo: PD_LOGO,
-    tagline: "Run your pick & drop van service",
-    text: `Passengers, daily trips, fuel, expenses and monthly fees in one Android app, with WhatsApp fee reminders and parent updates. ${PD_TRIAL_DAYS} days free, then ${PD_PRICE} for ${PD_PERIOD}.`,
-    platforms: [{ icon: Smartphone, label: "Android" }],
-    version: `Version ${PD_VERSION}`,
-    highlights: ["Passengers & monthly fees", "Trips with pickup checklist", "Fuel, expenses & profit reports", "WhatsApp reminders & parent updates"],
-    page: "/pick-drop-manager",
-    whatsapp: WA_PICK_DROP,
-    actions: [{ label: "Download APK", href: PD_APK_URL, icon: Download, primary: true }],
   },
   {
     id: "gorento",
@@ -147,9 +118,7 @@ export default function Home() {
           <a href="#apps" onClick={close}>Our Apps</a>
           <Link to="/mamber-hub" onClick={close}>Mamber Hub</Link>
           <Link to="/school-management" onClick={close}>School Management</Link>
-          <Link to="/qissabaaz" onClick={close}>Qissabaaz</Link>
           <Link to="/burger-point" onClick={close}>Burger Point</Link>
-          <Link to="/pick-drop-manager" onClick={close}>Pick &amp; Drop</Link>
           <Link to="/gorento" onClick={close}>GORENTO</Link>
           <Link to="/vanly" onClick={close}>VANLY</Link>
           <a href="#contact" onClick={close}>Contact</a>
@@ -211,7 +180,6 @@ export default function Home() {
                   {a.highlights.map((h) => <li key={h}><Check size={16} /> {h}</li>)}
                 </ul>
                 <div className="app-actions">
-                  {a.getButton && <QzGetButton size={17} />}
                   {a.grButton && <GrGetButton size={17} />}
                   {a.vnButton && <VnGetButton size={17} />}
                   {a.whatsapp && (

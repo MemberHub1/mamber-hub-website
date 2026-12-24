@@ -10,10 +10,11 @@ import {
   DOWNLOAD_URL, DOWNLOAD_LABEL, QZ_LOGO, QZ_VERSION,
   WA_MAMBER_HUB, WA_SCHOOL, WA_QISSABAAZ, WA_BURGER_POINT, BP_NAME, BP_LOGO,
   WA_PICK_DROP, PD_NAME, PD_LOGO, PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
-  GR_NAME, GR_LOGO, WA_GORENTO
+  GR_NAME, GR_LOGO, WA_GORENTO, VN_NAME, VN_LOGO, WA_VANLY
 } from "../links";
 import { QzGetButton } from "./Qissabaaz";
 import { GrGetButton } from "./Gorento";
+import { VnGetButton } from "./Vanly";
 import SiteFooter from "./SiteFooter";
 
 const apps = [
@@ -102,6 +103,20 @@ const apps = [
     grButton: true,
     actions: [],
   },
+  {
+    id: "vanly",
+    name: VN_NAME,
+    logo: VN_LOGO,
+    tagline: "Van and pick & drop manager",
+    text: "Passengers, monthly fees, fuel, expenses, maintenance and profit reports for your school van, office van or pick & drop service, in one free Android app.",
+    platforms: [{ icon: Smartphone, label: "Android" }],
+    version: "Coming soon on Google Play",
+    highlights: ["Passengers & monthly fees", "Fee reminders on WhatsApp", "Fuel, expenses & maintenance", "Profit reports & PDF"],
+    page: "/vanly",
+    whatsapp: WA_VANLY,
+    vnButton: true,
+    actions: [],
+  },
 ];
 
 const reasons = [
@@ -136,6 +151,7 @@ export default function Home() {
           <Link to="/burger-point" onClick={close}>Burger Point</Link>
           <Link to="/pick-drop-manager" onClick={close}>Pick &amp; Drop</Link>
           <Link to="/gorento" onClick={close}>GORENTO</Link>
+          <Link to="/vanly" onClick={close}>VANLY</Link>
           <a href="#contact" onClick={close}>Contact</a>
           <a className="nav-cta" href="#apps" onClick={close}>Get the Apps</a>
         </nav>
@@ -197,6 +213,7 @@ export default function Home() {
                 <div className="app-actions">
                   {a.getButton && <QzGetButton size={17} />}
                   {a.grButton && <GrGetButton size={17} />}
+                  {a.vnButton && <VnGetButton size={17} />}
                   {a.whatsapp && (
                     <a className="btn outline" href={a.whatsapp} target="_blank" rel="noreferrer">
                       <MessageCircle size={17} /> Ask on WhatsApp

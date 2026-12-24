@@ -155,3 +155,12 @@ export const GR_PLANS = [
     features: ["Up to 50 vehicles", "Everything in Starter", "Team & permissions"] },
 ];
 export const WA_GORENTO = waLink("Assalam o Alaikum, mujhe GORENTO (Rent a Car app) ke bare mein maloomat chahiye.");
+
+// VANLY: vehicle and pick & drop manager for Android, free with ads. In review for closed testing on Google Play.
+// VN_PLAY_URL: paste the Play Store link once the app is live in production; until then
+// every VANLY button shows "Coming soon on Google Play".
+export const VN_NAME = "VANLY";
+export const VN_LOGO = "/assets/vanly/logo.png"; // the app's Play Store icon
+export const VN_PACKAGE = "com.mamber.vanly";
+export const VN_PLAY_URL = "";
+export const WA_VANLY = waLink("Assalam o Alaikum, mujhe VANLY app ke bare mein maloomat chahiye.");

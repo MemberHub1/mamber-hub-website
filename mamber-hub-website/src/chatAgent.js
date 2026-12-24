@@ -7,7 +7,7 @@ import {
   COMPANY_NAME, WEBSITE_URL, WHATSAPP_URL, SUPPORT_EMAIL, SOCIAL_LINKS,
   PLANS, QZ_PLANS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, SCHOOL_PAY_NUMBER,
   APK_URL, PLAY_STORE_URL, QZ_PLAY_URL, SCHOOL_WIN_URL, PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
-  GR_PLANS, GR_PLAY_URL,
+  GR_PLANS, GR_PLAY_URL, VN_PLAY_URL,
 } from "./links.js";
 
 export const DEFAULT_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
@@ -46,11 +46,13 @@ APPS
 6. Glow Beauty (online store, https://glowbeautypk.com/): cosmetics, clothes, CUTOUT kids tracksuits, shoes and watches. Delivery Rs 300 across Pakistan. Cash on Delivery, JazzCash and Easypaisa.
 7. GORENTO (Android app for rent a car / car rental businesses): vehicles (available, rented, in service), daily or monthly bookings with no double booking, customers with CNIC and history, drivers, payments, balances, expenses, PDF invoices to share on WhatsApp, and reports (revenue, bookings, vehicle utilization, expenses, profit & loss). English and Urdu. Data stays on the phone, with PIN lock and backup/restore.
    Plans (monthly, through Google Play): ${GR_PLANS.map((p) => `${p.name}: ${p.price ? `Rs ${p.price.toLocaleString("en-US")} / month` : "free"}, up to ${p.vehicles} vehicles`).join("; ")}.
-   ${GR_PLAY_URL ? `Download: ${GR_PLAY_URL}.` : "Coming soon on Google Play (now in testing)."} Page: ${WEBSITE_URL}gorento`;
+   ${GR_PLAY_URL ? `Download: ${GR_PLAY_URL}.` : "Coming soon on Google Play (now in testing)."} Page: ${WEBSITE_URL}gorento
+8. VANLY (Android app for school van, office van and pick & drop owners): passengers with address, timings and monthly fee, fee collection (paid / pending), WhatsApp fee reminders, fuel, expenses, maintenance, profit reports, PDF report, and backup/restore. Records stay on the user's phone and daily record keeping works offline. Free to use, with ads.
+   ${VN_PLAY_URL ? `Download: ${VN_PLAY_URL}.` : `Coming soon on Google Play (not available to download yet); for more information contact us on WhatsApp ${WA_NUMBER}.`} Page: ${WEBSITE_URL}vanly`;
 
 const CHANNEL_NOTE = {
   website: "The visitor is chatting on our website. You can share links.",
-  whatsapp: "The customer is chatting with us on WhatsApp. Plain text only: no markdown headings or tables; *single asterisks* for bold. They can type a number from our menu (1 Glow Beauty, 2 Mamber Hub, 3 School Management, 4 Burger Point, 5 Social media, 6 Qissabaaz, 7 Pick & Drop Manager, 8 GORENTO) or \"menu\" to see it again.",
+  whatsapp: "The customer is chatting with us on WhatsApp. Plain text only: no markdown headings or tables; *single asterisks* for bold. They can type a number from our menu (1 Glow Beauty, 2 Mamber Hub, 3 School Management, 4 Burger Point, 5 Social media, 6 Qissabaaz, 7 Pick & Drop Manager, 8 GORENTO, 9 VANLY) or \"menu\" to see it again.",
 };
 
 export const FALLBACK = `Maazrat, abhi jawab nahi de sakte. Meharbani karke WhatsApp par rabta karein: ${WA_NUMBER} (${WHATSAPP_URL})`;

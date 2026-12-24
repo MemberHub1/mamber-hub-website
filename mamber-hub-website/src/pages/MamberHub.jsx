@@ -1,187 +1,144 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import {
-  ArrowRight, Download, Users, CreditCard, PlayCircle, BarChart3, ShieldCheck, MessageCircle,
-  Menu, X, Crown, Check, Gift, Bell, LayoutDashboard, ChevronDown, Hourglass, Clock, Megaphone,
-  CheckCircle2, MessagesSquare, Share2, Smartphone, Store
+  BarChart3, Bell, Check, ChevronDown, EyeOff, Heart, MessageCircle, MessagesSquare, PlayCircle,
+  ShieldCheck, Store, UploadCloud, Users,
 } from "lucide-react";
-import {
-  APK_URL, APP_VERSION, APP_SIZE, MIN_ANDROID, PLANS, PLAY_STORE_URL, DOWNLOAD_URL,
-  DOWNLOAD_LABEL, SOCIAL_LINKS, WA_MAMBER_HUB
-} from "../links";
+import AppHeader from "./AppHeader";
 import SiteFooter, { SOCIAL_ICONS, SOCIAL_COLORS } from "./SiteFooter";
 import {
-  Phone, MemberHomeScreen, AdminDashboardScreen, NotificationsScreen, SCREENS
-} from "./AppScreens";
+  DOWNLOAD_LABEL, DOWNLOAD_URL, MIN_ANDROID, SOCIAL_LINKS, SUPPORT_PHONE, WA_MAMBER_HUB, WA_MH_GROUP,
+} from "../links";
 
-const features = [
-  { icon: LayoutDashboard, title: "Member Dashboard", text: "Your plan, its expiry date, payments and quick actions on one purple home screen." },
-  { icon: PlayCircle, title: "Video Library", text: "Every member video, streamed securely inside the app once your plan is active." },
-  { icon: Crown, title: "Basic & Premium", text: "Rs. 300 with ads or Rs. 600 ad-free — monthly Google Play subscriptions, cancel any time." },
-  { icon: Hourglass, title: "Google Play Payments", text: "Subscribe in the app through Google Play. Your plan opens right after Google confirms the payment and renews every month." },
-  { icon: Bell, title: "Smart Notifications", text: "Plan updates, new videos and announcements from the admin." },
-  { icon: Gift, title: "Invite Friends", text: "Share your invite link on WhatsApp, Facebook, Instagram or TikTok — your code fills in for your friend." },
-  { icon: MessagesSquare, title: "Help Chat", text: "Report a problem and chat with the admin inside the app until it is solved." },
-  { icon: BarChart3, title: "Admin Tools", text: "Total collection, collection analytics, reports, member requests and video uploads." },
+// Facts on this page follow the Google Play listing and /terms (paid groups, Dec 2026).
+const MH_LOGO = "/assets/mamber-hub-logo.png";
+
+const memberFeatures = [
+  { icon: PlayCircle, title: "Watch in the app", text: "Join a group and watch all of its videos inside Mamber Hub." },
+  { icon: Heart, title: "Like & comment", text: "React to videos and comment. Only your first name is shown." },
+  { icon: Bell, title: "Notifications", text: "Know as soon as a new video arrives in your group." },
+  { icon: EyeOff, title: "Private groups", text: "Members can't see who else is in a group." },
 ];
 
-const notifications = [
-  { icon: CheckCircle2, color: "#16a34a", bg: "#dcfce7", title: "Plan active", who: "members", text: "Only the member whose Google Play payment was confirmed gets this message." },
-  { icon: PlayCircle, color: "#7c3aed", bg: "#ede9fe", title: "New video uploaded", who: "members", text: "Every member gets a push the moment the admin publishes a video." },
-  { icon: Megaphone, color: "#ea580c", bg: "#ffedd5", title: "Announcements", who: "members", text: "News from the admin opens in full from the notification or the Announcements card." },
-  { icon: Clock, color: "#d97706", bg: "#fef3c7", title: "Plan renewed or ended", who: "members", text: "Google Play renews your plan every month; you are told if it ends or is cancelled." },
-  { icon: Hourglass, color: "#be185d", bg: "#fce7f3", title: "Problem reports", who: "admins", text: "Admins are told about member requests only — new reports and chat messages." },
+const adminFeatures = [
+  { icon: Users, title: "Your own group", text: "Contact us and we set up a paid group in your name." },
+  { icon: UploadCloud, title: "Upload videos", text: "Upload your own videos, with your own thumbnail." },
+  { icon: BarChart3, title: "Earnings dashboard", text: "See members, plans, renewal dates and what you receive." },
+  { icon: ShieldCheck, title: "Protected videos", text: "Videos play only in the app, with a watermark. Screen recording is blocked." },
 ];
 
-const steps = [
-  ["01", "Install & register", "Download the app and sign up with your email or Google account. Have an invite link? The referral code is filled in for you."],
-  ["02", "Verify your Gmail", "Confirm your email once. After that the app opens your member dashboard."],
-  ["03", "Choose a plan", "Pick Basic or Premium and pay through Google Play — card, JazzCash or EasyPaisa as offered by Google Play in Pakistan."],
-  ["04", "Watch", "As soon as Google Play confirms the payment, every member video opens. The plan renews every month until you cancel."],
+const memberSteps = [
+  ["1", "Install", "Get Mamber Hub from Google Play and sign up free with Google or email."],
+  ["2", "Open the group", "Use the invite link your group admin sent you."],
+  ["3", "Choose a plan", "Pick Basic or Premium and pay through Google Play."],
+  ["4", "Watch", "The group's videos open in the app. The plan renews monthly until you cancel."],
+];
+
+const plans = [
+  { name: "Basic", text: "All videos of the group.", points: ["All group videos", "Like and comment", "Includes ads"] },
+  { name: "Premium", text: "The same videos, without ads.", points: ["All group videos", "Like and comment", "No ads"] },
 ];
 
 const faqs = [
-  ["Is the Mamber Hub app free to download?",
-    "Yes. Downloading the app, creating an account and using your dashboard are free. You only pay when you choose a Basic or Premium plan to watch member videos."],
-  ["What happens after I pay?",
-    "Google Play confirms the payment, our server checks it with Google and all videos open within moments. You also get a notification."],
-  ["Does my plan renew automatically?",
-    "Plans are monthly Google Play subscriptions that renew automatically. You can cancel any time in Play Store → Payments & subscriptions; the plan then stays active until the end of the paid month."],
-  ["How does Invite Friends work?",
-    "Open Invite Friends in the app and share your invite link. When your friend installs Mamber Hub from that link, your referral code is filled in on the Register screen automatically."],
-  ["How do I get help if something is not working?",
-    "Go to Help & Support → Report a Problem. Your report opens a chat with the admin, and you get a notification whenever the admin replies."],
-  ["I get “App not installed” when I install the APK. What should I do?",
-    "Uninstall any older Mamber Hub app from your phone first, then install the new APK again."],
-  ["How can I delete my account?",
-    "Open the app, go to Profile and tap “Delete my account”. You can also ask us by email or WhatsApp."],
+  ["Is the app free to download?", "Yes. Downloading the app and creating an account are free. You pay only when you join a paid group."],
+  ["How much does a group cost?", "Every group has its own monthly fee. You see the price in the app before you pay."],
+  ["How do I pay, and how do I cancel?",
+    "You pay through Google Play and the plan renews every month. Cancel any time in Play Store → Payments & subscriptions; the group stays open until the end of the month you paid for."],
+  ["How can I get my own group?",
+    "Message us on WhatsApp and we set it up in your name. There is no joining fee for group admins. Google Play and Mamber Hub keep their share of each member's payment, and the rest is your earning."],
+  ["What kind of videos can a group have?",
+    "Classes, courses, entertainment and more, as long as the content is your own and follows Google Play rules and the law. A new group's first videos are checked before members see them."],
+  ["How do I get help?", "Report a problem or chat with support inside the app, or message us on WhatsApp."],
+  ["How can I delete my account?", "Open the app, go to Profile and tap “Delete my account”."],
 ];
 
-export default function MamberHub() {
-  const [open, setOpen] = React.useState(false);
-  const close = () => setOpen(false);
+function PlayButton({ className = "btn primary" }) {
+  return (
+    <a className={className} href={DOWNLOAD_URL} target="_blank" rel="noreferrer"><Store size={19} /> {DOWNLOAD_LABEL}</a>
+  );
+}
 
+function Cards({ list }) {
+  return (
+    <div className="feature-grid">
+      {list.map(({ icon: Icon, title, text }) => (
+        <article className="feature-card" key={title}>
+          <div className="icon"><Icon size={25} /></div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export default function MamberHub() {
   React.useEffect(() => {
-    const hash = window.location.hash;
-    if (hash) setTimeout(() => document.querySelector(hash)?.scrollIntoView(), 0);
+    const { hash } = window.location;
+    if (hash) setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView(), 0);
     else window.scrollTo(0, 0);
   }, []);
 
   return (
-    <div className="site mamber">
-      <header className="header">
-        <a className="brand" href="#home" onClick={close}>
-          <img className="brand-logo" src="/assets/mamber-hub-logo.png" alt="Mamber Hub logo" />
-          <span>
-            <strong>Mamber <em>Hub</em></strong>
-            <small>Members Together, Growth Forever</small>
-          </span>
-        </a>
-        <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Toggle menu">
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
-        <nav className={open ? "nav open" : "nav"}>
-          <a href="#features" onClick={close}>Features</a>
-          <a href="#notifications" onClick={close}>Notifications</a>
-          <a href="#screens" onClick={close}>App Screens</a>
-          <a href="#pricing" onClick={close}>Plans</a>
-          <a href="#faq" onClick={close}>FAQ</a>
-          <Link to="/" onClick={close}>All Apps</Link>
-          <a className="nav-cta" href="#download" onClick={close}>Download</a>
-        </nav>
-      </header>
-
-      <main>
-        {/* HERO — the app's purple header */}
-        <section id="home" className="hero mh-hero">
+    <div className="site company">
+      <AppHeader
+        logo={MH_LOGO}
+        name="Mamber"
+        nameEm="Hub"
+        links={[
+          { href: "#members", label: "For Members" },
+          { href: "#admins", label: "For Group Admins" },
+          { href: "#pricing", label: "Plans" },
+          { href: "#faq", label: "FAQ" },
+        ]}
+        cta={{ href: "#download", label: "Get the App" }}
+      />
+      <main id="top">
+        <section className="hero company-hero">
           <div className="hero-copy">
+            <img className="bp-logo" src={MH_LOGO} alt="Mamber Hub logo" width="96" height="96" style={{ borderRadius: 22 }} />
             <p className="eyebrow">MEMBERS TOGETHER, GROWTH FOREVER</p>
-            <h1>Join. Watch.<br /><span>Grow Together.</span></h1>
+            <h1>Mamber Hub<br /><span>Paid Video Groups</span></h1>
             <p className="hero-text">
-              Mamber Hub is the membership app for our community. Register, verify your Gmail,
-              choose a plan and unlock every member video — with notifications, referrals and a
-              help chat built in. Admins manage members, payments and videos in the same app.
+              Teachers, academies and creators run their own paid video group. Members join with a
+              monthly plan through Google Play and watch the group's videos in the app.
             </p>
             <div className="actions">
-              <a className="btn primary" href={DOWNLOAD_URL}>
-                {PLAY_STORE_URL ? <Store size={19} /> : <Download size={19} />} {DOWNLOAD_LABEL}
+              <PlayButton />
+              <a className="btn outline" href={WA_MH_GROUP} target="_blank" rel="noreferrer">
+                <MessageCircle size={18} /> Start Your Own Group
               </a>
-              <a className="btn outline" href="#screens">See the App <ArrowRight size={18} /></a>
             </div>
-            <p className="version-line">Version {APP_VERSION} · {MIN_ANDROID} · {APP_SIZE}</p>
-            <div className="trust-row">
-              <span><ShieldCheck size={20} /> Secure sign-in</span>
-              <span><Bell size={20} /> Instant updates</span>
-              <span><Users size={20} /> Built for members</span>
+            <div className="mh-meta" style={{ marginTop: 14 }}>
+              <span>Free to download</span>
+              <span>{MIN_ANDROID}</span>
+              <span>Pay with Google Play</span>
             </div>
           </div>
-          <div className="mh-phones" aria-label="Mamber Hub app screens">
-            <Phone className="back"><AdminDashboardScreen /></Phone>
-            <Phone className="front"><MemberHomeScreen /></Phone>
+        </section>
+
+        <section id="members" className="section light">
+          <p className="eyebrow center">FOR MEMBERS</p>
+          <h2>Join a group and <span>watch</span></h2>
+          <Cards list={memberFeatures} />
+        </section>
+
+        <section id="admins" className="section centered">
+          <p className="eyebrow center">FOR GROUP ADMINS</p>
+          <h2>Run your own <span>paid group</span></h2>
+          <p className="section-sub">Your members pay monthly through Google Play. You upload, the app takes care of payments and renewals.</p>
+          <Cards list={adminFeatures} />
+          <div className="actions" style={{ justifyContent: "center", marginTop: 28 }}>
+            <a className="btn dark" href={WA_MH_GROUP} target="_blank" rel="noreferrer">
+              <MessagesSquare size={18} /> Ask for a group on WhatsApp
+            </a>
           </div>
         </section>
 
-        {/* FEATURES */}
-        <section id="features" className="section light">
-          <p className="eyebrow center">EVERYTHING IN ONE APP</p>
-          <h2>What You Get in <span>Mamber Hub</span></h2>
-          <p className="section-sub">The same screens you see in the app — for members and for admins.</p>
-          <div className="feature-grid">
-            {features.map(({ icon: Icon, title, text }) => (
-              <article className="feature-card" key={title}>
-                <div className="icon"><Icon size={24} /></div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* NOTIFICATIONS */}
-        <section id="notifications" className="section">
-          <div className="mh-split">
-            <div className="mh-split-copy">
-              <p className="eyebrow">NOTIFICATIONS</p>
-              <h2>The Right Message to the <span>Right Person</span></h2>
-              <p className="section-sub" style={{ margin: 0 }}>
-                What admins send reaches members. What members send reaches admins. Nobody gets
-                messages that are not meant for them — and new members start with a clean list.
-              </p>
-              <ul className="mh-note-list">
-                {notifications.map(({ icon: Icon, color, bg, title, who, text }) => (
-                  <li key={title}>
-                    <span style={{ background: bg, color }}><Icon size={19} /></span>
-                    <div>
-                      <b>{title}<em className={`mh-who ${who}`}>{who === "members" ? "Members" : "Admins"}</em></b>
-                      <small>{text}</small>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <Phone><NotificationsScreen /></Phone>
-          </div>
-        </section>
-
-        {/* SCREENS */}
-        <section id="screens" className="section light">
-          <p className="eyebrow center">APP SCREENS</p>
-          <h2>A Closer Look at <span>the App</span></h2>
-          <p className="section-sub">Swipe through the real Mamber Hub screens.</p>
-          <div className="mh-gallery">
-            {SCREENS.map(({ id, label, Screen }) => (
-              <Phone key={id} label={label}><Screen /></Phone>
-            ))}
-          </div>
-        </section>
-
-        {/* HOW IT WORKS */}
         <section id="how" className="section process">
           <p className="eyebrow center">SIMPLE PROCESS</p>
-          <h2>How Mamber Hub <span>Works</span></h2>
-          <p className="section-sub">From download to your first video in four steps.</p>
+          <h2>How to <span>Join</span></h2>
           <div className="steps">
-            {steps.map(([num, title, text]) => (
+            {memberSteps.map(([num, title, text]) => (
               <div className="step" key={num}>
                 <div className="step-num">{num}</div>
                 <h3>{title}</h3>
@@ -191,75 +148,35 @@ export default function MamberHub() {
           </div>
         </section>
 
-        {/* PLANS */}
-        <section id="pricing" className="pricing section">
-          <p className="eyebrow center">SIMPLE & TRANSPARENT</p>
-          <h2>Membership <span>Plans</span></h2>
-          <p className="section-sub">Two monthly plans through Google Play. No hidden charges — cancel any time.</p>
+        <section id="pricing" className="section light">
+          <p className="eyebrow center">PLANS</p>
+          <h2>Two plans in <span>every group</span></h2>
+          <p className="section-sub">Each group has its own monthly fee, shown in the app before you pay.</p>
           <div className="plans-grid">
-            {PLANS.map((plan) => {
-              const premium = plan.id === "premium";
-              return (
-                <article className={premium ? "plan-card premium" : "plan-card"} key={plan.id}>
-                  {plan.badge && <span className="plan-badge"><Crown size={14} /> {plan.badge}</span>}
-                  <h3>{plan.name}</h3>
-                  <p className="plan-tagline">{plan.tagline}</p>
-                  <div className="plan-price">
-                    <span>Rs.</span>
-                    <strong>{plan.price.toLocaleString("en-PK")}</strong>
-                    <small>/ {plan.days} days</small>
-                  </div>
-                  <ul className="plan-features">
-                    {plan.features.map((f) => <li key={f}><Check size={17} /> {f}</li>)}
-                  </ul>
-                  <a className={premium ? "btn white" : "btn primary"} href={DOWNLOAD_URL}>
-                    <CreditCard size={18} /> Get {plan.name} in the App
-                  </a>
-                </article>
-              );
-            })}
+            {plans.map((p) => (
+              <article className={p.name === "Premium" ? "plan-card premium" : "plan-card"} key={p.name}>
+                <h3>{p.name}</h3>
+                <p className="plan-tagline">{p.text}</p>
+                <ul className="plan-features">
+                  {p.points.map((x) => <li key={x}><Check size={17} /> {x}</li>)}
+                </ul>
+              </article>
+            ))}
           </div>
-          <p className="plans-note">
-            Subscribe from the Videos section of the app. Payment is made through Google Play, and your
-            plan opens as soon as Google confirms it.
-          </p>
         </section>
 
-        {/* DOWNLOAD */}
-        <section id="download" className="section light">
+        <section id="download" className="section centered">
           <p className="eyebrow center">GET THE APP</p>
-          <h2>Download <span>Mamber Hub</span></h2>
-          <p className="section-sub">For Android phones. {PLAY_STORE_URL ? "Install it from Google Play." : "Google Play is coming soon — for now, install the APK."}</p>
-          <div className="mh-download">
-            <div>
-              <h3><Smartphone size={22} style={{ verticalAlign: "-4px" }} /> Mamber Hub for Android</h3>
-              <div className="mh-meta">
-                <span>Version {APP_VERSION}</span><span>{MIN_ANDROID}</span><span>{APP_SIZE}</span>
-              </div>
-              <div className="actions">
-                {PLAY_STORE_URL ? (
-                  <a className="btn primary" href={PLAY_STORE_URL}><Store size={19} /> Get it on Google Play</a>
-                ) : (
-                  <>
-                    <a className="btn primary" href={APK_URL}><Download size={19} /> Download APK</a>
-                    <span className="mh-play-soon"><Store size={18} /> Google Play — coming soon</span>
-                  </>
-                )}
-              </div>
-              <p>Have an older Mamber Hub app on your phone? Uninstall it first, then install this version.</p>
-            </div>
-            {!PLAY_STORE_URL && (
-              <ol className="mh-steps">
-                <li>Tap <b>Download APK</b> and save the file.</li>
-                <li>Open it from your phone's Downloads.</li>
-                <li>If Android asks, allow installing from this source.</li>
-                <li>Tap Install, open Mamber Hub and register.</li>
-              </ol>
-            )}
+          <h2>Mamber Hub on <span>Google Play</span></h2>
+          <p className="section-sub">For Android phones. Free to download.</p>
+          <div className="actions" style={{ justifyContent: "center" }}>
+            <PlayButton />
+            <a className="btn dark" href={WA_MAMBER_HUB} target="_blank" rel="noreferrer">
+              <MessageCircle size={19} /> Ask on WhatsApp
+            </a>
           </div>
         </section>
 
-        {/* FAQ */}
         <section id="faq" className="section faq">
           <p className="eyebrow center">HAVE QUESTIONS?</p>
           <h2>Frequently Asked <span>Questions</span></h2>
@@ -273,11 +190,10 @@ export default function MamberHub() {
           </div>
         </section>
 
-        {/* FOLLOW */}
         <section className="section centered">
           <p className="eyebrow center">FOLLOW US</p>
           <h2>Stay <span>Connected</span></h2>
-          <p className="section-sub">News, new videos and offers on our social accounts.</p>
+          <p className="section-sub">News and offers on our social accounts.</p>
           <div className="mh-follow">
             {SOCIAL_LINKS.map(({ key, label, href }) => {
               const Icon = SOCIAL_ICONS[key];
@@ -290,20 +206,18 @@ export default function MamberHub() {
           </div>
         </section>
 
-        <section id="contact" className="cta">
+        <section className="cta">
           <div>
-            <p className="eyebrow">READY TO GET STARTED?</p>
-            <h2>Join Mamber Hub Today!</h2>
-            <p>Download the app, verify your Gmail and pick the plan that suits you. Questions? Message us on WhatsApp.</p>
+            <p className="eyebrow">WANT YOUR OWN GROUP?</p>
+            <h2>Talk to Us on WhatsApp</h2>
+            <p>Tell us what you teach or make, and we will set up your paid group.</p>
           </div>
-          <div className="actions" style={{ margin: 0 }}>
-            <a className="btn primary" href={DOWNLOAD_URL}><Share2 size={18} /> {DOWNLOAD_LABEL}</a>
-            <a className="btn outline" href={WA_MAMBER_HUB} target="_blank" rel="noreferrer"><MessageCircle size={18} /> WhatsApp</a>
-          </div>
+          <a className="btn white" href={WA_MH_GROUP} target="_blank" rel="noreferrer">
+            <MessageCircle size={19} /> {SUPPORT_PHONE}
+          </a>
         </section>
       </main>
-
-      <SiteFooter variant="mamber" />
+      <SiteFooter variant="company" />
     </div>
   );
 }

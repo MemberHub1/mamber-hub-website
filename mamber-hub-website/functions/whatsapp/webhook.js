@@ -21,17 +21,13 @@
 // so the agent remembers the conversation. Without AI, everything gets the menu as before.
 
 import {
-  WHATSAPP_URL, WEBSITE_URL, SOCIAL_LINKS, PLANS, QZ_PLANS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, APK_URL,
-  PD_APK_URL, PD_VERSION, PD_TRIAL_DAYS, PD_PRICE, PD_PERIOD,
+  WHATSAPP_URL, WEBSITE_URL, SOCIAL_LINKS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, PLAY_STORE_URL,
   GR_PLAY_URL, VN_PLAY_URL,
 } from "../../src/links.js";
 import { askAgent } from "../../src/chatAgent.js";
 
 const WA_NUMBER = "0318-7630194";
 const GLOW_BEAUTY_URL = "https://glowbeautypk.com/"; // TODO: confirm the live address before pushing
-
-const plan = (id) => PLANS.find((p) => p.id === id);
-const qzPlan = (id) => QZ_PLANS.find((p) => p.id === id);
 
 // Company links: WhatsApp and the four social accounts, shown on every company app.
 const withCompanyLinks = (...links) => [
@@ -52,14 +48,14 @@ const APPS = {
     links: [["Store", GLOW_BEAUTY_URL], ["WhatsApp", WHATSAPP_URL]],
   },
   2: {
-    title: "Mamber Hub (member app)",
+    title: "Mamber Hub (paid video groups)",
     lines: [
-      "Members ke liye videos, plans, payments, referral code aur support chat, ek hi app mein.",
-      `Basic: Rs ${plan("basic").price} / ${plan("basic").days} din (ads ke saath)`,
-      `Premium: Rs ${plan("premium").price} / ${plan("premium").days} din (ads ke baghair)`,
+      "Teachers, academies aur creators apna paid group chalate hain. Members monthly plan le kar group ki videos app mein dekhte hain.",
+      "Har group ki apni monthly fee hoti hai: Basic (ads ke saath) aur Premium (ads ke baghair). Payment Google Play se.",
+      "Apna group banwana hai? WhatsApp par rabta karein, hum aap ke naam par bana denge. Group admin ki koi joining fee nahi.",
     ],
     links: withCompanyLinks(
-      ["Download (Android APK)", APK_URL],
+      ["Google Play", PLAY_STORE_URL],
       ["Website", `${WEBSITE_URL}mamber-hub`],
     ),
   },
@@ -88,31 +84,6 @@ const APPS = {
     links: withCompanyLinks(["Website", WEBSITE_URL]),
   },
   6: {
-    title: "Qissabaaz (short drama app)",
-    lines: [
-      "Turkey, Pakistan, India aur China ke dramas, phone ke liye chhoti episodes.",
-      "Free: har drama ke pehle episodes.",
-      `Basic: Rs ${qzPlan("basic").price} / 30 din (saari episodes)`,
-      `Premium: Rs ${qzPlan("premium").price} / 30 din (ads ke baghair, 3 din free trial)`,
-      "Google Play par jald aa raha hai.",
-    ],
-    links: withCompanyLinks(["Website", `${WEBSITE_URL}qissabaaz`]),
-  },
-  7: {
-    title: "Pick & Drop Manager (van app)",
-    lines: [
-      "Pick & drop aur school van walon ke liye Android app: passengers, trips, fuel, kharche aur monthly fees.",
-      "WhatsApp par fee reminder aur walidain ko pickup/drop ka message ek tap mein. Internet ke baghair chalti hai, data aap ke phone mein rehta hai.",
-      `${PD_TRIAL_DAYS} din free, phir ${PD_PRICE} / ${PD_PERIOD} (aik phone).`,
-      "Activation: Easypaisa/JazzCash par payment karein, phir screenshot aur app ki Device ID WhatsApp par bhejein, hum code bhej denge.",
-      "10 ya zyada gaariyon wali company? Company version ke liye WhatsApp karein.",
-    ],
-    links: withCompanyLinks(
-      ["Download (Android APK)", `${WEBSITE_URL.replace(/\/$/, "")}${PD_APK_URL}`],
-      ["Website", `${WEBSITE_URL}pick-drop-manager`],
-    ),
-  },
-  8: {
     title: "GORENTO (Rent a Car app)",
     lines: [
       "Rent a car walon ke liye Android app: gaariyan, bookings, customers, drivers, payments, kharche aur reports.",
@@ -125,7 +96,7 @@ const APPS = {
       ["Website", `${WEBSITE_URL}gorento`],
     ),
   },
-  9: {
+  7: {
     title: "VANLY (van manager app)",
     lines: [
       "School van, office van aur pick & drop walon ke liye Android app: passengers, monthly fees, fuel, kharche, maintenance aur munafay ki reports.",

@@ -489,3 +489,11 @@ h2 span, .hero h1 span { color: var(--mh-p3); }
   .header .nav { font-size: 12px; }
   .header .nav-cta { padding: 10px 14px; }
 }
+
+/* Inner pages on phones: a long app name must not push the "Back" link off the screen. */
+@media (max-width: 560px) {
+  .page-topbar { gap: 10px; }
+  .page-topbar .brand { min-width: 0; }
+  .page-topbar .brand strong { white-space: normal; line-height: 1.15; }
+  .page-topbar .back-home { flex-shrink: 1; min-width: 0; white-space: normal; text-align: center; }
+}

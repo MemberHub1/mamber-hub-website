@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 
 import "./styles.css";
 import "./app-theme.css";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import ContactUs from "./pages/ContactUs";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import AboutUs from "./pages/AboutUs";
@@ -13,10 +13,8 @@ import Home from "./pages/Home";
 import MamberHub from "./pages/MamberHub";
 import SchoolManagement from "./pages/SchoolManagement";
 import SchoolPrivacy from "./pages/SchoolPrivacy";
-import Qissabaaz from "./pages/Qissabaaz";
 import QissabaazPolicy from "./pages/QissabaazPolicy";
 import BurgerPoint from "./pages/BurgerPoint";
-import PickDrop from "./pages/PickDrop";
 import Gorento from "./pages/Gorento";
 import Vanly from "./pages/Vanly";
 import VanlyPolicy from "./pages/VanlyPolicy";
@@ -44,7 +42,7 @@ createRoot(document.getElementById("root")).render(
 
       <Route path="/school-management/privacy-policy" element={<SchoolPrivacy />} />
 
-      <Route path="/qissabaaz" element={<Qissabaaz />} />
+      <Route path="/qissabaaz" element={<Navigate to="/" replace />} />
 
       <Route path="/qissabaaz/privacy-policy" element={<QissabaazPolicy kind="privacy" />} />
 
@@ -56,7 +54,7 @@ createRoot(document.getElementById("root")).render(
 
       <Route path="/burger-point" element={<BurgerPoint />} />
 
-      <Route path="/pick-drop-manager" element={<PickDrop />} />
+      <Route path="/pick-drop-manager" element={<Navigate to="/vanly" replace />} />
 
       <Route path="/gorento" element={<Gorento />} />
 

@@ -47,7 +47,7 @@ const steps = [
 
 const downloads = [
   { href: BP_APK_URL, label: "Download for Android", note: "APK file, 3.5 MB" },
-  { href: BP_COMPUTER_URL, label: "Download for Computer", note: "Windows zip, 27 KB" },
+  { href: BP_COMPUTER_URL, label: "Download for Computer", note: "Windows zip, 29 KB" },
 ];
 
 const installSteps = [

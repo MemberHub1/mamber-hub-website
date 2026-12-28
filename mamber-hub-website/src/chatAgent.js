@@ -33,8 +33,8 @@ APPS
 2. School Management System (for private schools): admissions, attendance, timetable, exams, fees and reports, in Urdu and English. Windows app and web app.
    ${SCHOOL_DEMO_DAYS}-day free demo, then Rs ${SCHOOL_PRICE_PKR} per month. Payment by EasyPaisa or JazzCash to ${SCHOOL_PAY_NUMBER}.
    Windows download: ${SCHOOL_WIN_URL}. Web app: ${WEBSITE_URL}school-app/. Page: ${WEBSITE_URL}school-management
-3. Burger Point (food POS for pizza and burger shops): orders, menu, bills, kitchen slips, expenses and reports. Works offline, on Android phone and Windows computer.
-   Demo and price on WhatsApp. Page: ${WEBSITE_URL}burger-point
+3. Food POS (point of sale app for pizza and burger shops; its old name was Burger Point): orders, menu, bills, kitchen slips, expenses and reports. Works offline, on Android phone and Windows computer.
+   Demo and price on WhatsApp. Page: ${WEBSITE_URL}food-pos
 4. Glow Beauty (online store, https://glowbeautypk.com/): cosmetics, clothes, CUTOUT kids tracksuits, shoes and watches. Delivery Rs 300 across Pakistan. Cash on Delivery, JazzCash and Easypaisa.
 5. GORENTO (Android app for rent a car / car rental businesses): vehicles (available, rented, in service), daily or monthly bookings with no double booking, customers with CNIC and history, drivers, payments, balances, expenses, PDF invoices to share on WhatsApp, and reports (revenue, bookings, vehicle utilization, expenses, profit & loss). English and Urdu. Data stays on the phone, with PIN lock and backup/restore.
    Plans (monthly, through Google Play): ${GR_PLANS.map((p) => `${p.name}: ${p.price ? `Rs ${p.price.toLocaleString("en-US")} / month` : "free"}, up to ${p.vehicles} vehicles`).join("; ")}.
@@ -44,7 +44,7 @@ APPS
 
 const CHANNEL_NOTE = {
   website: "The visitor is chatting on our website. You can share links.",
-  whatsapp: "The customer is chatting with us on WhatsApp. Plain text only: no markdown headings or tables; *single asterisks* for bold. They can type a number from our menu (1 Glow Beauty, 2 Mamber Hub, 3 School Management, 4 Burger Point, 5 Social media, 6 GORENTO, 7 VANLY) or \"menu\" to see it again.",
+  whatsapp: "The customer is chatting with us on WhatsApp. Plain text only: no markdown headings or tables; *single asterisks* for bold. They can type a number from our menu (1 Glow Beauty, 2 Mamber Hub, 3 School Management, 4 Food POS, 5 Social media, 6 GORENTO, 7 VANLY) or \"menu\" to see it again.",
 };
 
 export const FALLBACK = `Maazrat, abhi jawab nahi de sakte. Meharbani karke WhatsApp par rabta karein: ${WA_NUMBER} (${WHATSAPP_URL})`;

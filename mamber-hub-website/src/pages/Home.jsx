@@ -48,15 +48,15 @@ const apps = [
       : [{ label: "Open Web App", href: SCHOOL_WEB_URL, icon: ExternalLink, primary: true }],
   },
   {
-    id: "burger-point",
+    id: "food-pos",
     name: BP_NAME,
     logo: BP_LOGO,
-    tagline: "Offline food POS for pizza and burger shops",
-    text: "Burger Point runs your food shop's sales system on a phone or a computer. It works without internet, and one person can run the whole system.",
+    tagline: "Offline billing app for pizza and burger shops",
+    text: "Food POS runs your food shop's sales system on a phone or a computer. It works without internet, and one person can run the whole system.",
     platforms: [{ icon: Smartphone, label: "Mobile" }, { icon: Monitor, label: "Computer" }],
     version: "Demo on request",
     highlights: ["Works offline", "Mobile and computer", "One user runs everything", "Demo on WhatsApp"],
-    page: "/burger-point",
+    page: "/food-pos",
     whatsapp: WA_BURGER_POINT,
     actions: [],
   },
@@ -118,7 +118,7 @@ export default function Home() {
           <a href="#apps" onClick={close}>Our Apps</a>
           <Link to="/mamber-hub" onClick={close}>Mamber Hub</Link>
           <Link to="/school-management" onClick={close}>School Management</Link>
-          <Link to="/burger-point" onClick={close}>Burger Point</Link>
+          <Link to="/food-pos" onClick={close}>Food POS</Link>
           <Link to="/gorento" onClick={close}>GORENTO</Link>
           <Link to="/vanly" onClick={close}>VANLY</Link>
           <a href="#contact" onClick={close}>Contact</a>

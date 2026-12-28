@@ -22,7 +22,7 @@ const VARIANTS = {
     quick: [
       { to: "/mamber-hub", label: "Mamber Hub" },
       { to: "/school-management", label: "School Management" },
-      { to: "/burger-point", label: "Burger Point" },
+      { to: "/food-pos", label: "Food POS" },
       { to: "/gorento", label: "GORENTO (Rent a Car)" },
       { to: "/vanly", label: "VANLY (Van Manager)" },
       { href: "/school-app/", label: "School Web App" },

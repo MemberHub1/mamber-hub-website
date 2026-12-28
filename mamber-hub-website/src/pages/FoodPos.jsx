@@ -52,7 +52,7 @@ const downloads = [
 
 const installSteps = [
   { title: "Android", text: "Download the APK, open it, and allow installation from this source. Then open the app from your home screen." },
-  { title: "Computer", text: "Download the zip and extract it into a permanent folder such as D:\\BurgerPoint, not Downloads. Double-click \"Burger Point Kholein\"." },
+  { title: "Computer", text: "Download the zip and extract it into a permanent folder such as D:\\FoodPOS, not Downloads. Double-click \"Food POS Kholein\"." },
   { title: "First time", text: "Send the Device ID shown in the app to us on WhatsApp, enter the code you get back, and fill in your shop details." },
 ];
 
@@ -71,13 +71,15 @@ const faqs = [
     "Dine-in, takeaway and delivery. Payment by cash, card or online. You can add a discount and a note to any order."],
   ["How do I activate the app?",
     `Open ${BP_NAME} and note the Device ID. Send it to us on WhatsApp at 0318-7630194, and we will send you a code. Enter the code in the app to activate it.`],
-  ["I already use the old Android app. How do I move to the new one?",
+  [`Is ${BP_NAME} the same app as Burger Point?`,
+    `Yes. Burger Point is now called ${BP_NAME}. If you installed Burger Point 2.0, install ${BP_NAME} over it: your orders, menu and activation stay as they are.`],
+  ["I use the older app from before version 2.0. How do I move to the new one?",
     `The new ${BP_NAME} installs as a separate app. Make a backup file in the old app, install the new one, and send us its Device ID for a new activation code. Then restore the backup from Settings and check your orders before you remove the old app.`],
   ["How much does it cost, and can I see a demo first?",
     "Ask for a demo and pricing on WhatsApp at 0318-7630194. We will show you the app set up for your kind of shop."],
 ];
 
-export default function BurgerPoint() {
+export default function FoodPos() {
   React.useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -86,9 +88,9 @@ export default function BurgerPoint() {
     <div className="site company">
       <AppHeader
         logo={BP_LOGO}
-        name="Burger"
-        nameEm="Point"
-        tagline="Food POS by Qamar Sons"
+        name="Food"
+        nameEm="POS"
+        tagline="Billing app by Qamar Sons"
         links={[
           { href: "#screens", label: "App Screens" },
           { href: "#features", label: "Features" },
@@ -102,7 +104,7 @@ export default function BurgerPoint() {
           <div className="hero-copy">
             <img className="bp-logo" src={BP_LOGO} alt={`${BP_NAME} logo`} width="96" height="96" />
             <p className="eyebrow">DEVELOPED BY QAMAR SONS</p>
-            <h1>{BP_NAME}<br /><span>Food POS for Your Shop</span></h1>
+            <h1>{BP_NAME}<br /><span>Billing for Your Shop</span></h1>
             <p className="hero-text">
               An offline point-of-sale app for pizza and burger shops. Take orders, print bills and
               kitchen slips, track every order and see your daily sales, on an Android phone or a
@@ -135,7 +137,7 @@ export default function BurgerPoint() {
           <p className="eyebrow center">INTRODUCTION</p>
           <h2>What is <span>{BP_NAME}</span></h2>
           <p className="section-sub">
-            {BP_NAME} is a food point-of-sale (POS) app made for pizza and burger shops. It replaces
+            {BP_NAME} is a point-of-sale app made for pizza and burger shops. It replaces
             paper slips, the register book and the calculator. The person at the counter takes the order,
             the kitchen gets a slip, and the owner sees the day's sales at the end of the day.
           </p>

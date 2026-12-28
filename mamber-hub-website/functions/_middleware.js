@@ -33,12 +33,12 @@ const PAGES = {
   "/": {
     title: "Mamber Digital Solutions | Mamber Hub & School Management System, Lahore",
     description:
-      "Mamber Digital Solutions, Lahore: apps for communities, schools and small businesses. Mamber Hub, School Management System, Burger Point POS, GORENTO rent a car and VANLY van manager.",
+      "Mamber Digital Solutions, Lahore: apps for communities, schools and small businesses. Mamber Hub, School Management System, Food POS, GORENTO rent a car and VANLY van manager.",
   },
   "/about": {
     title: "About Mamber Digital Solutions | Software Company in Lahore",
     description:
-      "Mamber Digital Solutions is a software company in Lahore that builds Mamber Hub, the School Management System, Burger Point, GORENTO and VANLY.",
+      "Mamber Digital Solutions is a software company in Lahore that builds Mamber Hub, the School Management System, Food POS, GORENTO and VANLY.",
   },
   "/contact": {
     title: "Contact Mamber Digital Solutions | Lahore",
@@ -79,10 +79,10 @@ const PAGES = {
     description: "How to delete your Qissabaaz account and data, in the app or on this page.",
     noindex: true,
   },
-  "/burger-point": {
-    title: "Burger Point Food POS for Pizza and Burger Shops | Qamar Sons",
+  "/food-pos": {
+    title: "Food POS: Offline Billing App for Pizza and Burger Shops | Qamar Sons",
     description:
-      "Burger Point is an offline food POS app for pizza and burger shops, by Qamar Sons in Lahore. Ask for a demo on WhatsApp.",
+      "Food POS is an offline billing (point of sale) app for pizza and burger shops, by Qamar Sons in Lahore. Ask for a demo on WhatsApp.",
   },
   "/vanly": {
     title: "VANLY Van and Pick & Drop Manager App | Mamber Digital Solutions",
@@ -116,11 +116,14 @@ const PAGES = {
   },
 };
 
-// Closed pages: permanent redirects.
+// Closed or renamed pages and files: permanent redirects.
 const MOVED = {
   "/qissabaaz": "/",
   "/pick-drop-manager": "/vanly",
   "/downloads/PickDropManager.apk": "/vanly",
+  "/burger-point": "/food-pos",
+  "/downloads/BurgerPoint.apk": "/downloads/FoodPOS.apk",
+  "/downloads/BurgerPoint-Computer.zip": "/downloads/FoodPOS-Computer.zip",
 };
 
 const NOT_FOUND = {

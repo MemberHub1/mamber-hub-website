@@ -69,12 +69,12 @@ const APPS = {
     links: withCompanyLinks(["Website", `${WEBSITE_URL}school-management`]),
   },
   4: {
-    title: "Burger Point (food POS)",
+    title: "Food POS",
     lines: [
       "Pizza aur burger shops ke liye offline POS: orders, menu, bills, kitchen slips, kharche aur reports.",
       "Internet ke baghair chalta hai. Android phone aur Windows computer dono par.",
     ],
-    links: withCompanyLinks(["Website", `${WEBSITE_URL}burger-point`]),
+    links: withCompanyLinks(["Website", `${WEBSITE_URL}food-pos`]),
   },
   5: {
     title: "Social media (Mamber Digital Solutions)",

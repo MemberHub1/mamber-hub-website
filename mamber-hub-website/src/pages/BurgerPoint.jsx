@@ -46,14 +46,14 @@ const steps = [
 ];
 
 const downloads = [
-  { href: BP_APK_URL, label: "Download for Android", note: "APK file, 3.5 MB" },
-  { href: BP_COMPUTER_URL, label: "Download for Computer", note: "Windows zip, 27 KB" },
+  { href: BP_APK_URL, label: "Download for Android", note: "APK file, 3.6 MB" },
+  { href: BP_COMPUTER_URL, label: "Download for Computer", note: "Windows zip, 655 KB" },
 ];
 
 const installSteps = [
   { title: "Android", text: "Download the APK, open it, and allow installation from this source. Then open the app from your home screen." },
   { title: "Computer", text: "Download the zip and extract it into a permanent folder such as D:\\BurgerPoint, not Downloads. Double-click \"Burger Point Kholein\"." },
-  { title: "First time", text: "On the computer, send your Device ID to us on WhatsApp, enter the code you get back, and fill in your shop details." },
+  { title: "First time", text: "Send the Device ID shown in the app to us on WhatsApp, enter the code you get back, and fill in your shop details." },
 ];
 
 const faqs = [
@@ -71,6 +71,8 @@ const faqs = [
     "Dine-in, takeaway and delivery. Payment by cash, card or online. You can add a discount and a note to any order."],
   ["How do I activate the app?",
     `Open ${BP_NAME} and note the Device ID. Send it to us on WhatsApp at 0318-7630194, and we will send you a code. Enter the code in the app to activate it.`],
+  ["I already use the old Android app. How do I move to the new one?",
+    `The new ${BP_NAME} installs as a separate app. Make a backup file in the old app, install the new one, and send us its Device ID for a new activation code. Then restore the backup from Settings and check your orders before you remove the old app.`],
   ["How much does it cost, and can I see a demo first?",
     "Ask for a demo and pricing on WhatsApp at 0318-7630194. We will show you the app set up for your kind of shop."],
 ];

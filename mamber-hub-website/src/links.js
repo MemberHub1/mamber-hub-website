@@ -61,7 +61,7 @@ export const WA_BURGER_POINT = waLink("Assalam o Alaikum, mujhe Burger Point (Fo
 export const BP_NAME = "Burger Point";
 export const BP_LOGO = "/assets/burger-point/logo.svg"; // the app's own logo (its launcher icon)
 // Burger Point downloads, served from public/downloads/.
-// Android app (APK, 3.5 MB) and the computer version (zip with BurgerPoint.html and a launcher .bat).
+// Android app (APK, 3.6 MB) and the computer version (zip with BurgerPoint.html and a launcher .bat).
 export const BP_APK_URL = "/downloads/BurgerPoint.apk";
 export const BP_COMPUTER_URL = "/downloads/BurgerPoint-Computer.zip";
 

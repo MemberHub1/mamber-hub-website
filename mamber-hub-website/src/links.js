@@ -76,6 +76,9 @@ export const DL_WIN_SIZE = "185 MB";
 export const DL_DEMO_DAYS = 7;
 export const DL_WIN_URL =
   "https://github.com/MemberHub1/mamber-hub-website/releases/download/lab-v2.2.2/Qamar-Diagnostic-Lab-Demo-Setup-2.2.2.exe";
+// Set to true once the file above is attached to the published release; until then every
+// download button becomes "Get the demo on WhatsApp".
+export const DL_WIN_READY = false;
 export const WA_LAB = waLink("Assalam o Alaikum, mujhe Qamar Diagnostic Lab software ke demo aur price ke bare mein maloomat chahiye.");
 
 export const WEBSITE_URL = "https://mamberdigitalsolutions.com/";

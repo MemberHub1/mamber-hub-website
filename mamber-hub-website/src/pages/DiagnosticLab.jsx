@@ -6,7 +6,7 @@ import {
 import AppHeader from "./AppHeader";
 import SiteFooter from "./SiteFooter";
 import {
-  DL_DEMO_DAYS, DL_LOGO, DL_NAME, DL_VERSION, DL_WIN_SIZE, DL_WIN_URL, SUPPORT_PHONE, WA_LAB,
+  DL_DEMO_DAYS, DL_LOGO, DL_NAME, DL_VERSION, DL_WIN_READY, DL_WIN_SIZE, DL_WIN_URL, SUPPORT_PHONE, WA_LAB,
 } from "../links";
 
 const points = [
@@ -38,7 +38,9 @@ const screens = [
 ];
 
 const steps = [
-  { num: "1", title: "Download", text: "Download the demo and open the setup file on a Windows computer." },
+  DL_WIN_READY
+    ? { num: "1", title: "Download", text: "Download the demo and open the setup file on a Windows computer." }
+    : { num: "1", title: "Ask for the demo", text: "Message us on WhatsApp, and open the setup file we send you on a Windows computer." },
   { num: "2", title: "Get your code", text: "Send us the Device ID shown on the screen on WhatsApp. We send you the demo code." },
   { num: "3", title: "Try it", text: `Use every feature for ${DL_DEMO_DAYS} days with made-up patients.` },
   { num: "4", title: "Get your lab's copy", text: "We make a copy with your lab's name, address and phone on the reports." },
@@ -47,19 +49,26 @@ const steps = [
 const faqs = [
   ["Can I use the demo for real patients?",
     "No. The demo prints “Demo Laboratory” on reports and bills. For real work we make a copy with your lab's own name."],
-  ["We already use this software. Can we update from this page?",
-    "No. Do not install the demo on a computer that already has the software, because it would replace your lab's copy. Message us on WhatsApp and we will send your own update."],
+  ["We already use this software. Can we install the demo to update?",
+    "No. Never install the demo on a computer that already has the software, because it would replace your lab's copy. Message us on WhatsApp and we will send your own update."],
   ["Does it need internet?",
     "No. Registration, billing, results and printing work without internet. You need internet only for things like WhatsApp."],
   ["Where is our patients' data kept?",
     "On your lab's own computer. It is not sent to us. Turn on the second backup copy, so the data is safe if that computer breaks."],
   ["Windows says “Windows protected your PC”. What should I do?",
-    "This message appears for new apps that Windows does not know yet. If you downloaded the file from this page, click “More info”, then “Run anyway”."],
+    "This message appears for new apps that Windows does not know yet. If you got the file from us, click “More info”, then “Run anyway”."],
   ["How much does it cost?",
     "Ask for the price on WhatsApp at 0318-7630194."],
 ];
 
 function DemoButton({ className = "btn primary" }) {
+  if (!DL_WIN_READY) {
+    return (
+      <a className={className} href={WA_LAB} target="_blank" rel="noreferrer">
+        <MessageCircle size={18} /> Get the Demo on WhatsApp
+      </a>
+    );
+  }
   return <a className={className} href={DL_WIN_URL}><Download size={18} /> Download Demo for Windows</a>;
 }
 
@@ -80,7 +89,7 @@ export default function DiagnosticLab() {
           { href: "#how", label: "How it Works" },
           { href: "#faq", label: "FAQ" },
         ]}
-        cta={{ href: "#download", label: "Download" }}
+        cta={{ href: "#download", label: "Get the Demo" }}
       />
       <main id="top">
         <section className="hero company-hero">
@@ -93,10 +102,10 @@ export default function DiagnosticLab() {
               approved report, all in one Windows program that works without internet.
             </p>
             <div className="actions">
-              <a className="btn primary" href={WA_LAB} target="_blank" rel="noreferrer">
-                <MessageCircle size={18} /> Ask on WhatsApp
-              </a>
-              <DemoButton className="btn outline" />
+              <DemoButton />
+              {DL_WIN_READY
+                ? <a className="btn outline" href={WA_LAB} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Ask on WhatsApp</a>
+                : <a className="btn outline" href="#screens">See the Screens</a>}
             </div>
           </div>
         </section>
@@ -168,11 +177,11 @@ export default function DiagnosticLab() {
 
         <section id="download" className="section light centered">
           <p className="eyebrow center">GET THE SOFTWARE</p>
-          <h2>Download <span>the demo</span></h2>
+          <h2>Get <span>the demo</span></h2>
           <p className="section-sub">The software starts after you enter the code we send you on WhatsApp.</p>
           <div className="actions" style={{ justifyContent: "center" }}>
             <DemoButton />
-            <a className="btn dark" href={WA_LAB} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Get the demo code</a>
+            {DL_WIN_READY && <a className="btn dark" href={WA_LAB} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Get the demo code</a>}
           </div>
           <div className="mh-meta" style={{ justifyContent: "center", marginTop: 14 }}>
             <span><Monitor size={14} /> Windows 10 or 11 (64-bit)</span>

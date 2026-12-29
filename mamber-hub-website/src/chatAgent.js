@@ -7,7 +7,7 @@ import {
   COMPANY_NAME, WEBSITE_URL, WHATSAPP_URL, SUPPORT_EMAIL, SOCIAL_LINKS,
   SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, SCHOOL_PAY_NUMBER,
   APK_URL, PLAY_STORE_URL, SCHOOL_WIN_URL,
-  DL_DEMO_DAYS, DL_WIN_URL,
+  DL_DEMO_DAYS, DL_WIN_READY, DL_WIN_URL,
   GR_PLANS, GR_PLAY_URL, VN_PLAY_URL,
 } from "./links.js";
 
@@ -44,7 +44,7 @@ APPS
    ${VN_PLAY_URL ? `Download: ${VN_PLAY_URL}.` : `Coming soon on Google Play (not available to download yet); for more information contact us on WhatsApp ${WA_NUMBER}.`} Page: ${WEBSITE_URL}vanly
 7. Qamar Diagnostic Lab (Windows software for diagnostic laboratories): patients, billing, payment slips with barcode, test catalog, sample collection, result entry with High/Low marks, technician and pathologist approval, printed and PDF reports, doctors' commission, staff logins and backups. Runs on the lab's own computers and works without internet; several computers in the lab can use it together.
    ${DL_DEMO_DAYS}-day demo: install the demo copy, send its Device ID on WhatsApp ${WA_NUMBER} and we send an activation code. The demo prints "Demo Laboratory"; after buying, each lab gets its own installer with its own name. Price on WhatsApp. Labs that already use the software must NOT install the demo over it; they should message us for updates.
-   Demo download: ${DL_WIN_URL}. Page: ${WEBSITE_URL}diagnostic-lab`;
+   ${DL_WIN_READY ? `Demo download: ${DL_WIN_URL}.` : "The demo setup file is sent on WhatsApp."} Page: ${WEBSITE_URL}diagnostic-lab`;
 
 const CHANNEL_NOTE = {
   website: "The visitor is chatting on our website. You can share links.",

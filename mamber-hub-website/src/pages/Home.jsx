@@ -9,7 +9,7 @@ import {
   SCHOOL_WEB_URL, SCHOOL_WIN_URL, SCHOOL_WIN_READY, SUPPORT_PHONE, WHATSAPP_URL,
   DOWNLOAD_URL, DOWNLOAD_LABEL,
   WA_MAMBER_HUB, WA_SCHOOL, WA_BURGER_POINT, BP_NAME, BP_LOGO,
-  DL_NAME, DL_LOGO, DL_VERSION, DL_WIN_URL, WA_LAB,
+  DL_NAME, DL_LOGO, DL_VERSION, DL_WIN_READY, DL_WIN_URL, WA_LAB,
   GR_NAME, GR_LOGO, WA_GORENTO, VN_NAME, VN_LOGO, WA_VANLY
 } from "../links";
 import { GrGetButton } from "./Gorento";
@@ -59,7 +59,7 @@ const apps = [
     highlights: ["Reports with your lab's name", "Billing & payment slips", "High / Low results marked", "Staff logins & backups"],
     page: "/diagnostic-lab",
     whatsapp: WA_LAB,
-    actions: [{ label: "Download Demo", href: DL_WIN_URL, icon: Download, primary: true }],
+    actions: DL_WIN_READY ? [{ label: "Download Demo", href: DL_WIN_URL, icon: Download, primary: true }] : [],
   },
   {
     id: "burger-point",

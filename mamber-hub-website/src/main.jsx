@@ -15,6 +15,7 @@ import SchoolManagement from "./pages/SchoolManagement";
 import SchoolPrivacy from "./pages/SchoolPrivacy";
 import QissabaazPolicy from "./pages/QissabaazPolicy";
 import BurgerPoint from "./pages/BurgerPoint";
+import DiagnosticLab from "./pages/DiagnosticLab";
 import Gorento from "./pages/Gorento";
 import Vanly from "./pages/Vanly";
 import VanlyPolicy from "./pages/VanlyPolicy";
@@ -53,6 +54,8 @@ createRoot(document.getElementById("root")).render(
       <Route path="/qissabaaz/delete-account" element={<QissabaazPolicy kind="delete" />} />
 
       <Route path="/burger-point" element={<BurgerPoint />} />
+
+      <Route path="/diagnostic-lab" element={<DiagnosticLab />} />
 
       <Route path="/pick-drop-manager" element={<Navigate to="/vanly" replace />} />
 

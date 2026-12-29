@@ -9,6 +9,7 @@ import {
   SCHOOL_WEB_URL, SCHOOL_WIN_URL, SCHOOL_WIN_READY, SUPPORT_PHONE, WHATSAPP_URL,
   DOWNLOAD_URL, DOWNLOAD_LABEL,
   WA_MAMBER_HUB, WA_SCHOOL, WA_BURGER_POINT, BP_NAME, BP_LOGO,
+  DL_NAME, DL_LOGO, DL_VERSION, DL_WIN_READY, DL_WIN_URL, WA_LAB,
   GR_NAME, GR_LOGO, WA_GORENTO, VN_NAME, VN_LOGO, WA_VANLY
 } from "../links";
 import { GrGetButton } from "./Gorento";
@@ -46,6 +47,19 @@ const apps = [
           { label: "Open Web App", href: SCHOOL_WEB_URL, icon: ExternalLink },
         ]
       : [{ label: "Open Web App", href: SCHOOL_WEB_URL, icon: ExternalLink, primary: true }],
+  },
+  {
+    id: "diagnostic-lab",
+    name: DL_NAME,
+    logo: DL_LOGO,
+    tagline: "Complete software for diagnostic laboratories",
+    text: "Patients, billing, sample collection, results, approval and printed reports for your laboratory, on your own Windows computers. It works without internet.",
+    platforms: [{ icon: Monitor, label: "Windows" }],
+    version: `Version ${DL_VERSION}`,
+    highlights: ["Reports with your lab's name", "Billing & payment slips", "High / Low results marked", "Staff logins & backups"],
+    page: "/diagnostic-lab",
+    whatsapp: WA_LAB,
+    actions: DL_WIN_READY ? [{ label: "Download Demo", href: DL_WIN_URL, icon: Download, primary: true }] : [],
   },
   {
     id: "burger-point",
@@ -118,6 +132,7 @@ export default function Home() {
           <a href="#apps" onClick={close}>Our Apps</a>
           <Link to="/mamber-hub" onClick={close}>Mamber Hub</Link>
           <Link to="/school-management" onClick={close}>School Management</Link>
+          <Link to="/diagnostic-lab" onClick={close}>Diagnostic Lab</Link>
           <Link to="/burger-point" onClick={close}>Burger Point</Link>
           <Link to="/gorento" onClick={close}>GORENTO</Link>
           <Link to="/vanly" onClick={close}>VANLY</Link>

@@ -65,6 +65,19 @@ export const BP_LOGO = "/assets/burger-point/logo.svg"; // the app's own logo (i
 export const BP_APK_URL = "/downloads/BurgerPoint.apk";
 export const BP_COMPUTER_URL = "/downloads/BurgerPoint-Computer.zip";
 
+// Qamar Diagnostic Lab: laboratory software for Windows.
+// Every lab gets its own installer with its name on the reports. The download here is a demo copy
+// ("Demo Laboratory"), attached to a fixed GitHub release tag that is NOT marked "latest", so the
+// Mamber Hub "latest" APK link keeps working. Never upload a real lab's installer.
+export const DL_NAME = "Qamar Diagnostic Lab";
+export const DL_LOGO = "/assets/diagnostic-lab/logo.svg";
+export const DL_VERSION = "2.2.2";
+export const DL_WIN_SIZE = "185 MB";
+export const DL_DEMO_DAYS = 7;
+export const DL_WIN_URL =
+  "https://github.com/MemberHub1/mamber-hub-website/releases/download/lab-v2.2.2/Qamar-Diagnostic-Lab-Demo-Setup-2.2.2.exe";
+export const WA_LAB = waLink("Assalam o Alaikum, mujhe Qamar Diagnostic Lab software ke demo aur price ke bare mein maloomat chahiye.");
+
 export const WEBSITE_URL = "https://mamberdigitalsolutions.com/";
 
 // Mamber Digital Solutions accounts (same links as the app's Support page).

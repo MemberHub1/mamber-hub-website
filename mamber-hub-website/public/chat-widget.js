@@ -71,7 +71,7 @@
     box.style.display = open ? "flex" : "none";
     if (open) {
       if (!msgs.children.length)
-        add("Assalam o Alaikum! 👋 Mamber Digital Solutions mein khush aamdeed.\nMamber Hub, School Management, Food POS, GORENTO, VANLY ya custom app/website ke baare mein poochein.", "mds-a");
+        add("Assalam o Alaikum! 👋 Mamber Digital Solutions mein khush aamdeed.\nMamber Hub, School Management, Diagnostic Lab, Food POS, GORENTO, VANLY ya custom app/website ke baare mein poochein.", "mds-a");
       setTimeout(function () { input.focus(); }, 50);
     }
   }

@@ -33,12 +33,12 @@ const PAGES = {
   "/": {
     title: "Mamber Digital Solutions | Mamber Hub & School Management System, Lahore",
     description:
-      "Mamber Digital Solutions, Lahore: apps for communities, schools and small businesses. Mamber Hub, School Management System, Food POS, GORENTO rent a car and VANLY van manager.",
+      "Mamber Digital Solutions, Lahore: apps for communities, schools and small businesses. Mamber Hub, School Management System, Qamar Diagnostic Lab, Food POS, GORENTO rent a car and VANLY van manager.",
   },
   "/about": {
     title: "About Mamber Digital Solutions | Software Company in Lahore",
     description:
-      "Mamber Digital Solutions is a software company in Lahore that builds Mamber Hub, the School Management System, Food POS, GORENTO and VANLY.",
+      "Mamber Digital Solutions is a software company in Lahore that builds Mamber Hub, the School Management System, Qamar Diagnostic Lab, Food POS, GORENTO and VANLY.",
   },
   "/contact": {
     title: "Contact Mamber Digital Solutions | Lahore",
@@ -83,6 +83,11 @@ const PAGES = {
     title: "Food POS: Offline Billing App for Pizza and Burger Shops | Qamar Sons",
     description:
       "Food POS is an offline billing (point of sale) app for pizza and burger shops, by Qamar Sons in Lahore. Ask for a demo on WhatsApp.",
+  },
+  "/diagnostic-lab": {
+    title: "Qamar Diagnostic Lab Software for Laboratories | Mamber Digital Solutions",
+    description:
+      "Windows software for diagnostic laboratories: patients, billing, sample collection, results, pathologist approval and printed reports. Works without internet. 7-day demo.",
   },
   "/vanly": {
     title: "VANLY Van and Pick & Drop Manager App | Mamber Digital Solutions",

@@ -6,6 +6,7 @@ import { COMPANY_LOGO_STACKED, COMPANY_NAME, SUPPORT_EMAIL, SUPPORT_PHONE, WHATS
 const apps = [
   { to: "/mamber-hub", name: "Mamber Hub", text: "paid video groups for teachers, academies and creators." },
   { to: "/school-management", name: "School Management System", text: "school software in English and Urdu, for Windows and the web." },
+  { to: "/diagnostic-lab", name: "Qamar Diagnostic Lab", text: "software for diagnostic laboratories, for Windows." },
   { to: "/food-pos", name: "Food POS", text: "offline billing app for pizza and burger shops." },
   { to: "/gorento", name: "GORENTO", text: "car rental management for rent a car businesses (coming soon on Google Play)." },
   { to: "/vanly", name: "VANLY", text: "van and pick & drop manager (coming soon on Google Play)." },

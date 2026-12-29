@@ -21,7 +21,7 @@
 // so the agent remembers the conversation. Without AI, everything gets the menu as before.
 
 import {
-  WHATSAPP_URL, WEBSITE_URL, SOCIAL_LINKS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, PLAY_STORE_URL,
+  WHATSAPP_URL, WEBSITE_URL, SOCIAL_LINKS, SCHOOL_DEMO_DAYS, SCHOOL_PRICE_PKR, PLAY_STORE_URL, DL_DEMO_DAYS,
   GR_PLAY_URL, VN_PLAY_URL,
 } from "../../src/links.js";
 import { askAgent } from "../../src/chatAgent.js";
@@ -108,6 +108,15 @@ const APPS = {
       ...(VN_PLAY_URL ? [["Google Play", VN_PLAY_URL]] : []),
       ["Website", `${WEBSITE_URL}vanly`],
     ),
+  },
+  8: {
+    title: "Qamar Diagnostic Lab (lab software)",
+    lines: [
+      "Diagnostic laboratories ke liye Windows software: patients, billing, sample collection, results, approval aur printed reports.",
+      "Internet ke baghair chalta hai. Data aap ki lab ke computer mein rehta hai.",
+      `${DL_DEMO_DAYS} din ka demo. Price ke liye WhatsApp par rabta karein.`,
+    ],
+    links: withCompanyLinks(["Website", `${WEBSITE_URL}diagnostic-lab`]),
   },
 };
 

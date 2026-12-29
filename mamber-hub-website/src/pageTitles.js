@@ -13,6 +13,7 @@ export const PAGE_TITLES = {
   "/qissabaaz/child-safety": "Qissabaaz Child Safety Standards | Mamber Digital Solutions",
   "/qissabaaz/delete-account": "Delete Your Qissabaaz Account | Mamber Digital Solutions",
   "/food-pos": "Food POS: Offline Billing App for Pizza and Burger Shops | Qamar Sons",
+  "/diagnostic-lab": "Qamar Diagnostic Lab Software for Laboratories | Mamber Digital Solutions",
   "/vanly": "VANLY Van and Pick & Drop Manager App | Mamber Digital Solutions",
   "/vanly/privacy": "VANLY Privacy Policy | Mamber Digital Solutions",
   "/vanly/delete-account": "Delete Your VANLY Account | Mamber Digital Solutions",

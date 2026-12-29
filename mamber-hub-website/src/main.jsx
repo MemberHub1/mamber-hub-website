@@ -14,7 +14,7 @@ import MamberHub from "./pages/MamberHub";
 import SchoolManagement from "./pages/SchoolManagement";
 import SchoolPrivacy from "./pages/SchoolPrivacy";
 import QissabaazPolicy from "./pages/QissabaazPolicy";
-import BurgerPoint from "./pages/BurgerPoint";
+import FoodPos from "./pages/FoodPos";
 import DiagnosticLab from "./pages/DiagnosticLab";
 import Gorento from "./pages/Gorento";
 import Vanly from "./pages/Vanly";
@@ -53,7 +53,7 @@ createRoot(document.getElementById("root")).render(
 
       <Route path="/qissabaaz/delete-account" element={<QissabaazPolicy kind="delete" />} />
 
-      <Route path="/burger-point" element={<BurgerPoint />} />
+      <Route path="/food-pos" element={<FoodPos />} />
 
       <Route path="/diagnostic-lab" element={<DiagnosticLab />} />
 

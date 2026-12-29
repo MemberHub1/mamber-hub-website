@@ -49,10 +49,10 @@ function PageTopBar({ variant = "company" }) {
   if (variant === "burger") {
     return (
       <div className="page-topbar">
-        <Link to="/burger-point" className="brand">
+        <Link to="/food-pos" className="brand">
           <img className="brand-logo" src={BP_LOGO} alt={`${BP_NAME} logo`} />
           <span>
-            <strong>Burger <em>Point</em></strong>
+            <strong>Food <em>POS</em></strong>
           </span>
         </Link>
         <Link to="/" className="back-home">← All Our Apps</Link>

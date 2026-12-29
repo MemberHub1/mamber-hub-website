@@ -55,15 +55,15 @@ const waLink = (text) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 export const WA_MAMBER_HUB = waLink("Assalam o Alaikum, mujhe Mamber Hub ke bare mein maloomat chahiye.");
 export const WA_MH_GROUP = waLink("Assalam o Alaikum, mujhe Mamber Hub par apna paid group banwana hai. Maloomat chahiye.");
 export const WA_SCHOOL = waLink("Assalam o Alaikum, mujhe School Management System ke demo aur price ke bare mein maloomat chahiye.");
-export const WA_BURGER_POINT = waLink("Assalam o Alaikum, mujhe Burger Point (Food POS) ke demo aur price ke bare mein maloomat chahiye.");
+export const WA_BURGER_POINT = waLink("Assalam o Alaikum, mujhe Food POS app ke demo aur price ke bare mein maloomat chahiye.");
 
-// Burger Point: offline food POS for pizza and burger shops. Demo on WhatsApp for now.
-export const BP_NAME = "Burger Point";
+// Food POS (earlier name: Burger Point): offline POS for pizza and burger shops. Demo on WhatsApp for now.
+export const BP_NAME = "Food POS";
 export const BP_LOGO = "/assets/burger-point/logo.svg"; // the app's own logo (its launcher icon)
-// Burger Point downloads, served from public/downloads/.
-// Android app (APK, 3.6 MB) and the computer version (zip with BurgerPoint.html and a launcher .bat).
-export const BP_APK_URL = "/downloads/BurgerPoint.apk";
-export const BP_COMPUTER_URL = "/downloads/BurgerPoint-Computer.zip";
+// Food POS downloads, served from public/downloads/.
+// Android app (APK, 3.6 MB) and the computer version (zip with FoodPOS.html and a launcher .bat).
+export const BP_APK_URL = "/downloads/FoodPOS.apk";
+export const BP_COMPUTER_URL = "/downloads/FoodPOS-Computer.zip";
 
 // Qamar Diagnostic Lab: laboratory software for Windows.
 // Every lab gets its own installer with its name on the reports. The download here is a demo copy

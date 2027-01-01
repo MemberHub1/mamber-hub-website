@@ -39,6 +39,7 @@ const sections = [
           <li>A device notification token, so we can send you app notifications.</li>
           <li>Basic technical and security data such as sign-in times and failed sign-in attempts, used to protect your account.</li>
           <li>Advertising data (people who see ads only): our ads partner Google AdMob collects your device's advertising ID, approximate location based on your IP address, how you interact with ads, and diagnostic information about ad performance.</li>
+          <li>On this website: if ads from Google AdSense are shown, Google and its partners use cookies and your IP address to choose and measure them (see section 5).</li>
           <li>On this website: Google Tag Manager may use cookies to measure visits. Messages you type in the website chat are processed by an AI service on Cloudflare to answer you. Please don't write passwords or payment details there.</li>
         </ul>
         <p>We do not collect your precise (GPS) location, contacts or browsing history, and we only access photos, videos or files that you choose to upload.</p>
@@ -89,6 +90,16 @@ const sections = [
         <ul>
           <li>You can reset or delete your advertising ID, or opt out of personalized ads, in your phone's settings (Settings &rarr; Google &rarr; Ads, or Settings &rarr; Privacy &rarr; Ads).</li>
           <li>You can move to a group's Premium plan at any time to remove ads.</li>
+        </ul>
+        <p><strong>Ads on this website:</strong> we may show ads from Google AdSense on the guide pages of this website.</p>
+        <ul>
+          <li>Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this website or other websites.</li>
+          <li>Google's advertising cookies let Google and its partners serve ads to you based on your visits to this site and other sites on the internet.</li>
+          <li>You can turn off personalized ads in Google's{" "}
+            <a href="https://adssettings.google.com" target="_blank" rel="noreferrer">Ads Settings</a>, or opt out of other vendors' personalized ads at{" "}
+            <a href="https://www.aboutads.info/choices/" target="_blank" rel="noreferrer">aboutads.info</a>.</li>
+          <li>Google explains how it uses this data in{" "}
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noreferrer">How Google uses information from sites or apps that use its services</a>.</li>
         </ul>
       </>
     ),
@@ -183,7 +194,7 @@ function PrivacyPolicy() {
           </p>
         </div>
 
-        <p className="contact-intro">Last updated: 24 December 2026</p>
+        <p className="contact-intro">Last updated: 1 January 2027</p>
       </div>
     </div>
   );

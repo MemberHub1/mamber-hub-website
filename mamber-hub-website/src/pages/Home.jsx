@@ -136,6 +136,7 @@ export default function Home() {
           <Link to="/food-pos" onClick={close}>Food POS</Link>
           <Link to="/gorento" onClick={close}>GORENTO</Link>
           <Link to="/vanly" onClick={close}>VANLY</Link>
+          <Link to="/guides" onClick={close}>Guides</Link>
           <a href="#contact" onClick={close}>Contact</a>
           <a className="nav-cta" href="#apps" onClick={close}>Get the Apps</a>
         </nav>

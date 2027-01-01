@@ -8,9 +8,11 @@
 //    flows call them directly.
 // 2. Head: every known page gets its own title, description, canonical and
 //    Open Graph tags in the server HTML, so Google and link-preview bots see
-//    them without running JavaScript.
+//    them without running JavaScript. Guides also get their text.
 // 3. Unknown paths answer with a real 404 and noindex instead of the app
 //    shell with status 200 (soft 404).
+
+import { GUIDE_PAGES, guideHtml } from "../src/guides.js";
 
 const SITE = "https://mamberdigitalsolutions.com";
 const OLD_HOSTS = ["mamber-hub-website.pages.dev", "www.mamberdigitalsolutions.com"];
@@ -25,11 +27,13 @@ const NO_REDIRECT = [
   "/whatsapp/",
   "/favicon",
   "/app-ads.txt",
+  "/ads.txt",
   "/robots.txt",
   "/sitemap.xml",
 ];
 
 const PAGES = {
+  ...GUIDE_PAGES,
   "/": {
     title: "Mamber Digital Solutions | Mamber Hub & School Management System, Lahore",
     description:
@@ -142,7 +146,7 @@ const isExcluded = (pathname) => NO_REDIRECT.some((prefix) => pathname.startsWit
 const normalisePath = (pathname) =>
   pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
 
-function rewriteHead(response, meta, canonical, status) {
+function rewriteHead(response, meta, canonical, status, rootHtml = "") {
   const robots = meta.noindex ? "noindex, nofollow" : "index, follow";
   const rewritten = new HTMLRewriter()
     .on("title", { element: (el) => el.setInnerContent(meta.title) })
@@ -152,6 +156,7 @@ function rewriteHead(response, meta, canonical, status) {
     .on('meta[property="og:title"]', { element: (el) => el.setAttribute("content", meta.title) })
     .on('meta[property="og:description"]', { element: (el) => el.setAttribute("content", meta.description) })
     .on('meta[property="og:url"]', { element: (el) => el.setAttribute("content", canonical) })
+    .on("#root", { element: (el) => { if (rootHtml) el.setInnerContent(rootHtml, { html: true }); } })
     .transform(response);
 
   const headers = new Headers(rewritten.headers);
@@ -195,7 +200,7 @@ export async function onRequest(context) {
   const meta = PAGES[path];
   if (meta) {
     const canonical = path === "/" ? `${SITE}/` : `${SITE}${path}`;
-    return rewriteHead(response, meta, canonical, response.status);
+    return rewriteHead(response, meta, canonical, response.status, guideHtml(path));
   }
 
   // 3. Unknown pages: real 404 with noindex. Files (with an extension) pass through.

@@ -19,6 +19,7 @@ import DiagnosticLab from "./pages/DiagnosticLab";
 import Gorento from "./pages/Gorento";
 import Vanly from "./pages/Vanly";
 import VanlyPolicy from "./pages/VanlyPolicy";
+import GuidePage, { GuidesIndex } from "./pages/Guides";
 import { PAGE_TITLES } from "./pageTitles";
 
 // Sets the page title when the visitor moves to another page inside the app.
@@ -66,6 +67,10 @@ createRoot(document.getElementById("root")).render(
       <Route path="/vanly/privacy" element={<VanlyPolicy kind="privacy" />} />
 
       <Route path="/vanly/delete-account" element={<VanlyPolicy kind="delete" />} />
+
+      <Route path="/guides" element={<GuidesIndex />} />
+
+      <Route path="/guides/:slug" element={<GuidePage />} />
 
       <Route path="/contact" element={<ContactUs />} />
 

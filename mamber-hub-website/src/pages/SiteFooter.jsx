@@ -27,6 +27,7 @@ const VARIANTS = {
       { to: "/gorento", label: "GORENTO (Rent a Car)" },
       { to: "/vanly", label: "VANLY (Van Manager)" },
       { href: "/school-app/", label: "School Web App" },
+      { to: "/guides", label: "Free Guides" },
       { to: "/about", label: "About Us" },
     ],
     support: [
@@ -113,7 +114,7 @@ export default function SiteFooter({ variant = "company" }) {
       </div>
 
       <div className="copyright">
-        © 2026 {v.copyright}{COMPANY_NAME}. All rights reserved.
+        © 2027 {v.copyright}{COMPANY_NAME}. All rights reserved.
       </div>
     </footer>
   );

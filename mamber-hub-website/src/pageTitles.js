@@ -1,7 +1,10 @@
 // Page titles used when the visitor moves between pages inside the app.
 // The first load gets the same titles from functions/_middleware.js (server HTML).
 // Keep the two lists in step.
+import { GUIDE_PAGES } from "./guides";
+
 export const PAGE_TITLES = {
+  ...Object.fromEntries(Object.entries(GUIDE_PAGES).map(([path, { title }]) => [path, title])),
   "/": "Mamber Digital Solutions | Mamber Hub & School Management System, Lahore",
   "/about": "About Mamber Digital Solutions | Software Company in Lahore",
   "/contact": "Contact Mamber Digital Solutions | Lahore",

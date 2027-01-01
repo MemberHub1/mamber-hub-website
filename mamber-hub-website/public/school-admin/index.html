@@ -110,6 +110,9 @@
     const DAY = 24 * 60 * 60 * 1000;
     const DEMO_DAYS = 7;
     const MONTH_DAYS = 30;
+    const YEAR_DAYS = 365;
+    // App 1.5.0 and later sell 1 year and send months: 12. Older versions sell 1 month.
+    const isYear = (p) => !!p && p.months === 12;
     const $ = (id) => document.getElementById(id);
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const ms = (ts) => (ts && typeof ts.toMillis === "function" ? ts.toMillis() : (typeof ts === "number" ? ts : null));
@@ -163,7 +166,7 @@
         const payBox = p ? `
           <div class="pay ${esc(p.status)}">
             <div><b>${p.status === "pending" ? "Payment waiting for approval" : p.status === "approved" ? "Last payment approved" : "Payment rejected"}</b></div>
-            <div style="margin-top:6px">${esc(p.method)} · TID <code>${esc(p.trxId)}</code> · from <code>${esc(p.sender)}</code> · Rs. ${esc(p.amount)} · ${fmt(ms(p.submittedAt))}</div>
+            <div style="margin-top:6px">${esc(p.method)} · TID <code>${esc(p.trxId)}</code> · from <code>${esc(p.sender)}</code> · Rs. ${esc(p.amount)} for ${isYear(p) ? "1 year" : "1 month"} · ${fmt(ms(p.submittedAt))}</div>
             ${p.status === "pending" ? `<input class="note" data-note="${esc(s.id)}" placeholder="Reason if rejecting (optional, shown to the school)" />` : ""}
           </div>` : "";
         return `
@@ -183,9 +186,10 @@
             </div>
             ${payBox}
             <div class="actions">
-              ${s.pending ? `<button class="ok" data-act="approve" data-id="${esc(s.id)}">Approve &amp; activate 1 month</button>
+              ${s.pending ? `<button class="ok" data-act="approve" data-id="${esc(s.id)}">Approve &amp; activate ${isYear(p) ? "1 year" : "1 month"}</button>
                              <button class="danger" data-act="reject" data-id="${esc(s.id)}">Reject payment</button>`
-                          : `<button data-act="add" data-id="${esc(s.id)}">Add 1 month</button>`}
+                          : `<button data-act="addYear" data-id="${esc(s.id)}">Add 1 year</button>
+                             <button data-act="add" data-id="${esc(s.id)}">Add 1 month</button>`}
               ${st.key === "blocked" ? `<button data-act="unblock" data-id="${esc(s.id)}">Unblock</button>`
                                      : `<button class="danger" data-act="block" data-id="${esc(s.id)}">Block</button>`}
             </div>
@@ -213,7 +217,9 @@
       const s = schools.find((x) => x.id === id);
       if (!s) return;
       const d = s.data, now = Date.now(), ref = doc(db, "licenses", id);
-      const nextUntil = () => Timestamp.fromMillis(Math.max(now, ms(d.activeUntil) || 0) + MONTH_DAYS * DAY);
+      const year = action === "addYear" || (action === "approve" && isYear(d.payment));
+      const added = year ? "1 year" : "1 month";
+      const nextUntil = () => Timestamp.fromMillis(Math.max(now, ms(d.activeUntil) || 0) + (year ? YEAR_DAYS : MONTH_DAYS) * DAY);
       let update;
       if (action === "approve") {
         const p = d.payment || {};
@@ -221,10 +227,10 @@
           status: "active",
           activeUntil: nextUntil(),
           payment: { ...p, status: "approved", approvedAt: serverTimestamp() },
-          paymentHistory: arrayUnion({ method: p.method || "", trxId: p.trxId || "", sender: p.sender || "", amount: p.amount || 1500, approvedAt: Timestamp.fromMillis(now) }),
+          paymentHistory: arrayUnion({ method: p.method || "", trxId: p.trxId || "", sender: p.sender || "", amount: p.amount || 1500, months: year ? 12 : 1, approvedAt: Timestamp.fromMillis(now) }),
           updatedAt: serverTimestamp(),
         };
-      } else if (action === "add") {
+      } else if (action === "add" || action === "addYear") {
         update = { status: "active", activeUntil: nextUntil(), updatedAt: serverTimestamp() };
       } else if (action === "reject") {
         const noteEl = document.querySelector(`[data-note="${CSS.escape(id)}"]`);
@@ -240,7 +246,7 @@
         await updateDoc(ref, update);
         $("appMsg").className = "msg";
         $("appMsg").style.color = "var(--green)";
-        $("appMsg").textContent = `${d.schoolName || d.principalEmail}: ${{ approve: "payment approved, 1 month added", add: "1 month added", reject: "payment rejected", block: "blocked", unblock: "unblocked" }[action]}.`;
+        $("appMsg").textContent = `${d.schoolName || d.principalEmail}: ${{ approve: `payment approved, ${added} added`, add: "1 month added", addYear: "1 year added", reject: "payment rejected", block: "blocked", unblock: "unblocked" }[action]}.`;
         await load();
       } catch (e) {
         $("appMsg").className = "msg err";

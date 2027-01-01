@@ -34,11 +34,11 @@ const sections = [
           using Firebase Authentication (a Google service). A new email account must be verified by
           clicking a link sent to that address. From Google the app receives only the account's name,
           verified email address and a sign-in token; we never see Google or email passwords.
-          Teachers log in on the school's own device with the email the principal added; this
+          Teachers log in on the school's own device with the email and PIN the principal set; this
           teacher login is checked on that device only.
         </p>
         <p>
-          To run the 7-day demo and the monthly subscription, we keep one subscription record per
+          To run the 7-day demo and the yearly subscription, we keep one subscription record per
           school in Google Cloud Firestore: the principal's email, the school name, the teachers'
           emails added by the principal, the demo start date and the subscription status and end
           date. Subscription payments are made by EasyPaisa or JazzCash and confirmed by us on
@@ -52,8 +52,11 @@ const sections = [
     body: (
       <p>
         All school data is stored on the school's own device: on the computer for the Windows
-        app, and in the browser of the phone or computer for the web app. The app does not send
-        student, attendance, fee or other school records to our servers, and we cannot see them.
+        app, and in the browser of the phone or computer for the web app. Student, attendance, fee
+        and other school records are sent to our servers only if the principal turns on the daily
+        cloud backup in Settings. It is off until the principal agrees. The copies are encrypted
+        before they are stored (Cloudflare R2), only the principal's own sign-in can list or
+        restore them, and turning cloud backup off deletes every cloud copy of the school.
       </p>
     ),
   },
@@ -62,7 +65,8 @@ const sections = [
     body: (
       <p>
         We do not sell or share your school's data. The app shows no ads. Data leaves the
-        device only when you choose to export, print, back up or share a report yourself.
+        device only when you choose to export, print, back up or share it yourself, or when the
+        principal has turned on the cloud backup described above.
       </p>
     ),
   },
@@ -82,7 +86,7 @@ const sections = [
       <p>
         Because data is stored on your device, you can delete it at any time by uninstalling the
         Windows app and removing its data, or by clearing the site data for the web app in your
-        browser. To delete your school's subscription record, contact us and we will remove it.
+        browser. Cloud copies are deleted when the principal turns off cloud backup in Settings. To delete your school's subscription record, contact us and we will remove it.
       </p>
     ),
   },
@@ -91,7 +95,9 @@ const sections = [
     body: (
       <p>
         Student records may include information about children. This information is entered and
-        controlled by the school, stays on the school's device, and is not collected by us.
+        controlled by the school and stays on the school's device. If the principal turns on cloud
+        backup, the encrypted copies include these records; we use them only to restore the
+        school's own data.
       </p>
     ),
   },
@@ -119,7 +125,7 @@ export default function SchoolPrivacy() {
         <h1>Privacy <span>Policy</span></h1>
         <p className="contact-intro">
           Your school's records belong to your school. This policy explains how the app keeps them
-          on your own device.
+          on your own device, and what the optional cloud backup does.
         </p>
 
         {sections.map(({ title, body }) => (
@@ -139,7 +145,7 @@ export default function SchoolPrivacy() {
           </p>
         </div>
 
-        <p className="contact-intro">Last updated: 31 October 2026</p>
+        <p className="contact-intro">Last updated: 1 January 2027</p>
       </div>
     </div>
   );

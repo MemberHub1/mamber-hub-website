@@ -16,16 +16,16 @@ export const COMPANY_LOGO_STACKED = "/assets/brand/mds-logo-light.png";
 export const MDS_SOCIAL_MARK = "/assets/brand/mds-social-512.png";
 
 // School Management System
-// The Windows installer is attached to a fixed GitHub release tag (school-v1.0.3)
+// The Windows installer is attached to a fixed GitHub release tag (school-v1.5.0)
 // that is NOT marked "latest", so the Mamber Hub "latest" APK link keeps working.
-export const SCHOOL_VERSION = "1.0.3";
+export const SCHOOL_VERSION = "1.5.0";
 export const SCHOOL_WIN_SIZE = "131 MB";
 export const SCHOOL_WIN_URL =
-  "https://github.com/MemberHub1/mamber-hub-website/releases/download/school-v1.0.3/School-Management-System-Setup-1.0.3.exe";
+  "https://github.com/MemberHub1/mamber-hub-website/releases/download/school-v1.5.0/School-Management-System-Setup-1.5.0.exe";
 export const SCHOOL_WEB_URL = "/school-app/";
 export const SCHOOL_ICON = "/assets/school-logo-192.jpg";
 export const SCHOOL_LOGO_WIDE = "/assets/school-logo.jpg";
-// Windows installer 1.0.3 (subscription page, teacher login, email sign-in, 7-day demo) is published on GitHub.
+// Windows installer 1.5.0 (yearly subscription, teacher PIN, cloud backup) is published on GitHub.
 export const SCHOOL_WIN_READY = true;
 // 7-day free demo, then a yearly subscription (School Management only). Same price as PRICE_PKR in the app.
 export const SCHOOL_DEMO_DAYS = 7;
@@ -78,7 +78,7 @@ export const DL_WIN_URL =
   "https://github.com/MemberHub1/mamber-hub-website/releases/download/lab-v2.2.2/Qamar-Diagnostic-Lab-Demo-Setup-2.2.2.exe";
 // Set to true once the file above is attached to the published release; until then every
 // download button becomes "Get the demo on WhatsApp".
-export const DL_WIN_READY = false;
+export const DL_WIN_READY = true;
 export const WA_LAB = waLink("Assalam o Alaikum, mujhe Qamar Diagnostic Lab software ke demo aur price ke bare mein maloomat chahiye.");
 
 export const WEBSITE_URL = "https://mamberdigitalsolutions.com/";

@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import {
   Users, CalendarCheck, CalendarDays, ClipboardList, Receipt, BookOpen,
-  FileSpreadsheet, LayoutDashboard, Languages, WifiOff, Download, ExternalLink,
+  FileSpreadsheet, LayoutDashboard, Languages, WifiOff, CloudUpload, Download, ExternalLink,
   Monitor, Smartphone, HardDrive, Printer, AlertTriangle, MessageCircle, Menu, X,
   Check, ChevronDown, ArrowLeft, Mail, ShieldCheck, Clock
 } from "lucide-react";
@@ -35,6 +35,7 @@ const features = [
   { icon: FileSpreadsheet, title: "Reports", text: "Export reports to PDF and Excel to print or share." },
   { icon: LayoutDashboard, title: "Dashboard", text: "See students, fees and attendance at a glance with charts." },
   { icon: Languages, title: "English & Urdu", text: "Switch the whole app between English and Urdu in one tap." },
+  { icon: CloudUpload, title: "Daily Cloud Backup", text: "Optional: an encrypted copy goes online every day, so you can restore it on a new computer." },
   { icon: WifiOff, title: "Works Offline", text: "No internet needed for daily work once the app is installed." },
 ];
 
@@ -73,15 +74,15 @@ const PRICE = `Rs. ${SCHOOL_PRICE_PKR.toLocaleString("en-PK")}`;
 
 const faqs = [
   ["How much does it cost?",
-    `The first ${SCHOOL_DEMO_DAYS} days are a free demo. After that the subscription is ${PRICE} per month. Pay by EasyPaisa or JazzCash to ${SCHOOL_PAY_NUMBER}, then open Subscription in the app, enter the Transaction ID (TID) and press Submit payment. Once we check it, your school is activated for 1 month and the app unlocks by itself.`],
-  ["What happens when the demo or the month ends?",
-    "The app locks until the next month is paid. Your school data is not deleted — it stays saved on your device and opens again as soon as the subscription is renewed."],
+    `The first ${SCHOOL_DEMO_DAYS} days are a free demo. After that the subscription is ${PRICE} per year. Pay by EasyPaisa or JazzCash to ${SCHOOL_PAY_NUMBER}, then open Subscription in the app, enter the Transaction ID (TID) and press Submit payment. Once we check it, your school is activated for 1 year and the app unlocks by itself.`],
+  ["What happens when the demo or the year ends?",
+    "The app locks until the next year is paid. Your school data is not deleted — it stays saved on your device and opens again as soon as the subscription is renewed."],
   ["How do the principal and teachers sign in?",
-    "The login page has two tabs. Principal: sign in with Google, or with email and password — a verification link is sent to the email, and the dashboard opens only after it is clicked. The first verified account on a device becomes the Principal. Teacher: the Principal adds each teacher's email in Settings → Teachers, and the teacher logs in on that device by typing just that email."],
+    "The login page has two tabs. Principal: sign in with Google, or with email and password — a verification link is sent to the email, and the dashboard opens only after it is clicked. The first verified account on a device becomes the Principal. Teacher: the Principal adds each teacher's email and sets a PIN in Settings → Teachers, and the teacher logs in on that device with that email and PIN."],
   ["Where is my school's data stored?",
-    "On your own device. The Windows app saves data on your computer, and the web app saves it in the browser of the phone or computer you use. Student and school records are not sent to our servers — only the principal's email, the school name and the teachers' emails are kept with your subscription."],
+    "On your own device. The Windows app saves data on your computer, and the web app saves it in the browser of the phone or computer you use. The principal's email, the school name and the teachers' emails are kept with your subscription. Student and school records leave the device only if the principal turns on the daily cloud backup, which keeps encrypted copies online."],
   ["Can I use it on more than one computer or phone?",
-    "Yes, but the data does not sync between devices. Each computer or phone keeps its own records. For the main school records, use one Windows computer and take backups regularly."],
+    "Yes, but the data does not sync between devices. Each computer or phone keeps its own records. For the main school records, use one Windows computer and take backups regularly. A cloud backup can also be restored on a new computer."],
   ["What if I clear my browser data?",
     "In the web app, clearing browser or site data deletes the school data saved in that browser. Keep your main records in the Windows app, which has backup and restore."],
   ["Windows says “Windows protected your PC”. Is it safe?",
@@ -194,7 +195,7 @@ export default function SchoolManagement() {
 
         <section id="pricing" className="section light">
           <p className="eyebrow center">SIMPLE PRICING</p>
-          <h2>{SCHOOL_DEMO_DAYS}-Day Free Demo, then <span>{PRICE} / month</span></h2>
+          <h2>{SCHOOL_DEMO_DAYS}-Day Free Demo, then <span>{PRICE} / year</span></h2>
           <p className="section-sub">For the Windows app and the web app. One subscription per school (principal's Gmail).</p>
           <div className="plans-grid">
             <article className="plan-card">
@@ -209,14 +210,14 @@ export default function SchoolManagement() {
               <a className="btn dark" href={SCHOOL_WEB_URL}><ExternalLink size={18} /> Start the free demo</a>
             </article>
             <article className="plan-card premium">
-              <span className="plan-badge"><ShieldCheck size={14} /> Monthly subscription</span>
+              <span className="plan-badge"><ShieldCheck size={14} /> Yearly subscription</span>
               <div className="version-head"><Receipt size={26} /><h3>School Subscription</h3></div>
-              <p className="plan-price"><strong>{PRICE}</strong> <span>/ month</span></p>
+              <p className="plan-price"><strong>{PRICE}</strong> <span>/ year</span></p>
               <ul className="plan-features">
                 <li><Check size={17} /> Pay by EasyPaisa or JazzCash: <b>{SCHOOL_PAY_NUMBER}</b></li>
                 <li><Check size={17} /> Enter the Transaction ID in the app's Subscription page</li>
-                <li><Check size={17} /> We activate your school for 1 month</li>
-                <li><Check size={17} /> Renew each month — your data is never deleted</li>
+                <li><Check size={17} /> We activate your school for 1 year</li>
+                <li><Check size={17} /> Renew each year — your data is never deleted</li>
               </ul>
               <a className="btn primary" href={WA_SCHOOL} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Questions? WhatsApp us</a>
             </article>
@@ -252,7 +253,7 @@ export default function SchoolManagement() {
             <AlertTriangle size={20} />
             <p>
               Your school data stays on your own device and does not sync between devices.
-              Use the Windows app's <strong>Backup</strong> option regularly to keep your records safe.
+              Use the <strong>Backup</strong> option regularly, or turn on the daily cloud backup in Settings, to keep your records safe.
             </p>
           </div>
         </section>

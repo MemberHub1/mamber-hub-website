@@ -32,7 +32,7 @@ APPS
    Want your own group? Contact us on WhatsApp and we set it up in your name; group admins pay no joining fee, and Google Play and Mamber Hub keep their share of each member's payment. It is for any allowed content: classes, courses or entertainment. Members can't see each other. There are no referral codes. Before deleting an account, a member must first cancel the group plan in Play Store > Payments & subscriptions, otherwise Google Play can keep charging.
    Download: ${PLAY_STORE_URL || APK_URL}. Page: ${WEBSITE_URL}mamber-hub
 2. School Management System (for private schools): admissions, attendance, timetable, exams, fees and reports, in Urdu and English. Windows app and web app.
-   ${SCHOOL_DEMO_DAYS}-day free demo, then Rs ${SCHOOL_PRICE_PKR} per month. Payment by EasyPaisa or JazzCash to ${SCHOOL_PAY_NUMBER}.
+   ${SCHOOL_DEMO_DAYS}-day free demo, then Rs ${SCHOOL_PRICE_PKR.toLocaleString("en-US")} per year (yearly subscription). Payment by EasyPaisa or JazzCash to ${SCHOOL_PAY_NUMBER}.
    Windows download: ${SCHOOL_WIN_URL}. Web app: ${WEBSITE_URL}school-app/. Page: ${WEBSITE_URL}school-management
 3. Food POS (point of sale app for pizza and burger shops; its old name was Burger Point): orders, menu, bills, kitchen slips, expenses and reports. Works offline, on Android phone and Windows computer.
    Demo and price on WhatsApp. Page: ${WEBSITE_URL}food-pos

@@ -64,7 +64,7 @@ const APPS = {
     lines: [
       "Schools ke liye: admissions, attendance, timetable, exams, fees aur reports. Urdu aur English mein.",
       "Windows aur web app dono available hain.",
-      `${SCHOOL_DEMO_DAYS} din ka free demo, phir Rs ${SCHOOL_PRICE_PKR} per month.`,
+      `${SCHOOL_DEMO_DAYS} din ka free demo, phir Rs ${SCHOOL_PRICE_PKR.toLocaleString("en-US")} per year (saalana).`,
     ],
     links: withCompanyLinks(["Website", `${WEBSITE_URL}school-management`]),
   },

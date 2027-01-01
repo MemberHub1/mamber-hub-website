@@ -27,9 +27,9 @@ export const SCHOOL_ICON = "/assets/school-logo-192.jpg";
 export const SCHOOL_LOGO_WIDE = "/assets/school-logo.jpg";
 // Windows installer 1.0.3 (subscription page, teacher login, email sign-in, 7-day demo) is published on GitHub.
 export const SCHOOL_WIN_READY = true;
-// 7-day free demo, then a monthly subscription (School Management only).
+// 7-day free demo, then a yearly subscription (School Management only). Same price as PRICE_PKR in the app.
 export const SCHOOL_DEMO_DAYS = 7;
-export const SCHOOL_PRICE_PKR = 1500;
+export const SCHOOL_PRICE_PKR = 10000;
 export const SCHOOL_PAY_NUMBER = "0316-7630171"; // EasyPaisa and JazzCash
 // Every GitHub release must attach the app as "MamberHub.apk" so this link
 // always downloads the newest version.

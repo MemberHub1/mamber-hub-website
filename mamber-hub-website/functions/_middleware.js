@@ -53,7 +53,7 @@ const PAGES = {
   "/school-management": {
     title: "School Management System for Private Schools | Mamber Digital Solutions",
     description:
-      "Bilingual Urdu and English school management system for private schools: admissions, attendance, timetable, exams, fees and reports. 7-day free demo, Rs 1500 a month.",
+      "Bilingual Urdu and English school management system for private schools: admissions, attendance, timetable, exams, fees and reports. 7-day free demo, then Rs 10,000 a year.",
   },
   "/school-management/privacy-policy": {
     title: "School Management Privacy Policy | Mamber Digital Solutions",
